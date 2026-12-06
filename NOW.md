@@ -78,7 +78,7 @@ Form: `https://tally.so/r/kblAOZ`, every link `target="_blank" rel="noopener"`.
 ## Locked decisions
 
 - Every **installer** control goes to `/download`. It does not link straight at the `.exe`. The download page starts the file.
-- Every **Microsoft Store** control stays on `https://apps.microsoft.com/detail/9PFRD4P2ZHWS`.
+- Every **Microsoft Store** control goes to `https://apps.microsoft.com/detail/9PFRD4P2ZHWS` with a Partner Center campaign ID: `?cid=website-hero` (hero), `?cid=website-bottom` (bottom `#download`), `?cid=github-readme` (README). Keep the `cid` when editing these links.
 - Header installer label is **Download**. Hero and the bottom `#download` installer label is **Download for Windows** (remove `— Free`). Store label stays **Get it from Microsoft Store**.
 - Apply the icon and label rules to **every** installer button and **every** Store button (home header, hero, bottom section, changelog, privacy). Not only the hero.
 - Remove **Get it from Microsoft Store** from the homepage header only. Store buttons in the hero and the bottom section stay.
