@@ -1251,3 +1251,8 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .os-nudge { transition: none; transform: none; }
 }
+
+/* Hero Mac/Linux line: hidden on Windows (not for them), and on Mac/Linux while the top bar shows
+   (the bar carries the same link; closing the bar brings the line back). Phones and unknown OS keep it. */
+html[data-os].has-top-bar .proof-interest,
+html[data-windows] .proof-interest{display:none}

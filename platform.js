@@ -35,6 +35,7 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
     else if (/CrOS/i.test(ua)) os = null;
     else if (/Linux/i.test(uaPlatform) || /Linux|X11/i.test(ua)) os = 'linux';
   }
+  var windows = !mobile && (/Win/i.test(uaPlatform) || /Windows/i.test(ua));
   var ko = (document.documentElement.lang || '').indexOf('ko') === 0;
 
   function track(placement) {
@@ -53,6 +54,7 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
 
   function init() {
     if (os) document.documentElement.setAttribute('data-os', os);
+    if (windows) document.documentElement.setAttribute('data-windows', '');
     var name = os === 'mac' ? 'Mac' : 'Linux';
 
     // Top bar: Mac/Linux notify bar wins; otherwise the announcement, if any
@@ -66,8 +68,10 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
       el.setAttribute('aria-label', label);
       el.innerHTML = html + '<button type="button" class="top-bar-close" aria-label="' + (ko ? '닫기' : 'Dismiss') + '">&times;</button>';
       document.body.insertBefore(el, document.body.firstChild);
+      document.documentElement.classList.add('has-top-bar');
       el.querySelector('.top-bar-close').addEventListener('click', function () {
         el.remove();
+        document.documentElement.classList.remove('has-top-bar');
         try { localStorage.setItem(key, '1'); } catch (e) {}
       });
       return true;
