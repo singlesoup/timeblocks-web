@@ -1,0 +1,164 @@
+/* Guide and comparison pages. Builds on styles.css (.legal column, header, footer).
+   Same system as DESIGN.md: black and white, 1px hairlines, square corners. */
+
+.guide-page .header-inner,
+.guide-page .site-footer {
+  max-width: 760px;
+}
+
+.guide {
+  max-width: 760px;
+}
+
+.crumbs {
+  font-size: var(--text-secondary);
+  color: var(--quiet);
+  margin-bottom: var(--s16);
+}
+
+.crumbs a { color: var(--secondary); }
+
+.byline {
+  font-size: var(--text-secondary);
+  color: var(--secondary);
+  margin: var(--s8) 0 var(--s16);
+}
+
+.guide .lede-text {
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.quick-take {
+  border: var(--border) solid var(--hairline);
+  padding: var(--s16);
+  margin: 24px 0;
+}
+
+.quick-take .section-label { margin-bottom: var(--s8); }
+.quick-take p { color: var(--text) !important; }
+
+.toc {
+  border-left: var(--border) solid var(--hairline);
+  padding-left: var(--s16);
+  margin: 24px 0;
+}
+
+.toc p { font-size: var(--text-secondary) !important; color: var(--quiet) !important; margin-bottom: var(--s8); }
+.toc ol { padding-left: 1.2em; margin: 0; }
+.toc li { font-size: 14px !important; margin-top: var(--s4) !important; }
+.toc a { color: var(--muted) !important; }
+
+.guide h2 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin-top: 48px;
+}
+
+.guide h3 {
+  font-size: 15px;
+  margin-top: 24px;
+}
+
+.guide figure {
+  margin: 24px 0;
+}
+
+.guide figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+  height: auto;
+  margin: 0 auto;
+  border: var(--border) solid var(--hairline);
+}
+
+.guide figcaption {
+  text-align: center;
+  font-size: var(--text-secondary);
+  color: var(--secondary);
+  margin-top: var(--s8);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: var(--s16) 0;
+}
+
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.guide th,
+.guide td {
+  border: var(--border) solid var(--hairline);
+  padding: var(--s8) var(--s10);
+  text-align: left;
+  vertical-align: top;
+  color: var(--muted);
+}
+
+.guide th { color: var(--text); font-weight: 600; }
+
+.app-card {
+  border: var(--border) solid var(--hairline);
+  padding: var(--s16);
+  margin-top: var(--s16);
+}
+
+.app-card h3 { margin-top: 0; font-size: 17px; }
+
+.app-card dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--s6) var(--s12);
+  margin: var(--s12) 0 0;
+  font-size: 14px;
+}
+
+.app-card dt { color: var(--quiet); }
+.app-card dd { margin: 0; color: var(--muted); }
+
+.guide-cta {
+  border: var(--border) solid var(--strong);
+  padding: 24px;
+  margin: 48px 0 0;
+  text-align: center;
+}
+
+.guide-cta h2 { margin-top: 0; }
+.guide-cta .cta-row { justify-content: center; margin-top: var(--s16); }
+
+.related {
+  margin-top: 48px;
+}
+
+.related ul { list-style: none; padding: 0; }
+.related li { border-top: var(--border) solid var(--hairline); padding-top: var(--s12); }
+
+.guide-list { list-style: none; padding: 0 !important; }
+.guide-list li { border: var(--border) solid var(--hairline); padding: var(--s16); margin-top: var(--s16) !important; }
+.guide-list a { font-size: 17px; font-weight: 600; text-decoration: none; }
+.guide-list p { margin-top: var(--s8) !important; }
+
+@media (max-width: 560px) {
+  .app-card dl { grid-template-columns: 1fr; gap: 2px; }
+  .app-card dd { margin-bottom: var(--s8); }
+}
+
+/* .legal a sets link color; keep button colors from styles.css */
+.guide .btn { text-decoration: none; }
+.guide .btn-primary { color: var(--ink); }
+.guide .btn-primary:hover { color: var(--text); }
+
+/* Illustrations: grayscale block-grid style, decorative (alt=""). Source: assets/illustrations/*.svg */
+.guide-illo { margin: var(--s16) 0 !important; border: var(--border) solid var(--hairline); line-height: 0; }
+.guide .guide-illo img { width: 100%; height: auto; max-height: none; display: block; margin: 0; }
+.guide-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s16); }
+.guide-list li { margin-top: 0 !important; display: flex; flex-direction: column; }
+.guide-list li img { width: calc(100% + 2 * var(--s16)); max-width: none; height: auto; margin: calc(-1 * var(--s16)) calc(-1 * var(--s16)) var(--s16); border-bottom: var(--border) solid var(--hairline); display: block; }
+@media (max-width: 560px) { .guide-list { grid-template-columns: 1fr; } }
