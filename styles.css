@@ -1251,3 +1251,7 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .os-nudge { transition: none; transform: none; }
 }
+
+/* The Mac/Linux top bar already carries the interest link, so the hero line steps aside while it shows.
+   If the visitor closes the bar, the hero line comes back. */
+html[data-os].has-top-bar .proof-interest{display:none}

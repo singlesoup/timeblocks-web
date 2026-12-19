@@ -66,8 +66,10 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
       el.setAttribute('aria-label', label);
       el.innerHTML = html + '<button type="button" class="top-bar-close" aria-label="' + (ko ? '닫기' : 'Dismiss') + '">&times;</button>';
       document.body.insertBefore(el, document.body.firstChild);
+      document.documentElement.classList.add('has-top-bar');
       el.querySelector('.top-bar-close').addEventListener('click', function () {
         el.remove();
+        document.documentElement.classList.remove('has-top-bar');
         try { localStorage.setItem(key, '1'); } catch (e) {}
       });
       return true;
