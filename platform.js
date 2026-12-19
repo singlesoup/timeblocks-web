@@ -11,14 +11,14 @@
    - until: last day to show it (YYYY-MM-DD, visitor's local date). null = no end date
    - href:  optional link; leave null for text only
    Mac/Linux visitors see the "notify me" bar instead, so only one bar shows at a time. */
-var ANNOUNCEMENT = {
-  id: 'store-2026-12',
-  until: null,
-  href: 'https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=website-bar',
-  // short: shown on phone-width screens so the bar stays one line
-  en: { text: 'TimeBlocks is on the Microsoft Store. Install in one click, with no security warning.', short: 'Also on the Microsoft Store.', link: 'Get it' },
-  ko: { text: 'Microsoft Store에서도 받을 수 있어요. 클릭 한 번으로 설치되고 보안 경고도 뜨지 않아요.', short: 'Microsoft Store에서도 받을 수 있어요.', link: '받기' }
-};
+var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). Template:
+// var ANNOUNCEMENT = {
+//   id: 'pro-early-bird',
+//   until: '2027-02-28',
+//   href: '/pro',
+//   en: { text: 'TimeBlocks Pro is here. Early-bird price for the first 50 buyers.', short: 'Pro early-bird price is live.', link: 'See Pro' },
+//   ko: { text: 'TimeBlocks Pro 출시. 처음 50명은 얼리버드 가격이에요.', short: 'Pro 얼리버드 가격 진행 중.', link: 'Pro 보기' }
+// };
 /* =============================================================== */
 
 (function () {
