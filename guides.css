@@ -154,3 +154,11 @@
 .guide .btn { text-decoration: none; }
 .guide .btn-primary { color: var(--ink); }
 .guide .btn-primary:hover { color: var(--text); }
+
+/* Illustrations: grayscale block-grid style, decorative (alt=""). Source: assets/illustrations/*.svg */
+.guide-illo { margin: var(--s16) 0 !important; border: var(--border) solid var(--hairline); line-height: 0; }
+.guide .guide-illo img { width: 100%; height: auto; max-height: none; display: block; margin: 0; }
+.guide-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s16); }
+.guide-list li { margin-top: 0 !important; display: flex; flex-direction: column; }
+.guide-list li img { width: calc(100% + 2 * var(--s16)); max-width: none; height: auto; margin: calc(-1 * var(--s16)) calc(-1 * var(--s16)) var(--s16); border-bottom: var(--border) solid var(--hairline); display: block; }
+@media (max-width: 560px) { .guide-list { grid-template-columns: 1fr; } }
