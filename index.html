@@ -78,7 +78,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "Is it really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Download it, use it. No account, no trial clock, no locked features." } },
       { "@type": "Question", "name": "Where does my data go?", "acceptedAnswer": { "@type": "Answer", "text": "Nowhere. Everything is stored on your own PC. There is no cloud, no account, nothing to sign into." } },
-      { "@type": "Question", "name": "Which systems does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 and 11. Mac and Linux will follow once there is enough demand. You can vote for yours at https://tally.so/r/kblAOZ." } },
+      { "@type": "Question", "name": "Which systems does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 and 11. Mac and Linux come next, and the more people ask, the sooner they arrive. Leave your email at https://tally.so/r/kblAOZ and we will write once, when your version is ready. No newsletter, no spam." } },
       { "@type": "Question", "name": "Do I need to know time blocking already?", "acceptedAnswer": { "@type": "Answer", "text": "No. If you can name a task and pick a duration, you already know enough." } }
     ]
   }
@@ -138,7 +138,7 @@
           Get it from Microsoft Store
         </a>
       </div>
-      <p class="proof proof-interest">Windows only for now. Want TimeBlocks for Mac/Linux? <a href="https://tally.so/r/kblAOZ" target="_blank" rel="noopener">Tell us</a>.</p>
+      <p class="proof proof-interest">Windows only for now. On a Mac or Linux? <a href="https://tally.so/r/kblAOZ" target="_blank" rel="noopener" data-interest="hero">Get one email when yours is ready</a>.</p>
       <p class="proof">No account. No cloud. Your data stays on your PC.</p>
 
       <!-- Hero demo video (Woblo-style cursor-follow play control) -->
@@ -357,7 +357,7 @@
         </div>
         <div class="faq-item">
           <h3>Which systems does it run on?</h3>
-          <p>Windows 10 and 11. Mac and Linux will follow once there&rsquo;s enough demand. <a href="https://tally.so/r/kblAOZ" target="_blank" rel="noopener">Vote for yours</a>.</p>
+          <p>Windows 10 and 11. Mac and Linux come next, and the more people ask, the sooner they arrive. <a href="https://tally.so/r/kblAOZ" target="_blank" rel="noopener" data-interest="faq">Leave your email</a> and we&rsquo;ll write once, when your version is ready. No newsletter, no spam.</p>
         </div>
         <div class="faq-item">
           <h3>Do I need to know time blocking already?</h3>
@@ -389,6 +389,12 @@
         </a>
       </div>
       <p class="proof">No account required &middot; Works offline</p>
+      <div class="os-nudge" data-os-nudge hidden>
+        <h3>Not on Windows? Be first to get TimeBlocks for <span data-os-name>Mac</span>.</h3>
+        <p>Mac and Linux come next, and every sign-up helps decide which ships first. Leave your email and we&rsquo;ll write once, when your version is ready.</p>
+        <a class="btn btn-primary" href="https://tally.so/r/kblAOZ" data-interest="bottom-nudge">Notify me when it&rsquo;s ready</a>
+        <p class="os-nudge-fine">One email at launch. No newsletter, no spam.</p>
+      </div>
     </section>
 
   </main>
@@ -402,5 +408,6 @@
   </footer>
 
   <script src="demo.js" defer></script>
+  <script src="/platform.js" defer></script>
 </body>
 </html>
