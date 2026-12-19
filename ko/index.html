@@ -15,7 +15,11 @@
   <meta property="og:title" content="TimeBlocks for Windows — 윈도우 PC용 타임블로킹·뽀모도로 타이머">
   <meta property="og:description" content="하루를 블록으로 계획하고, 한 블록씩 집중하고, 계획 대비 실제 시간을 확인하세요. 윈도우 10·11용, 오프라인, 계정 불필요.">
   <meta property="og:url" content="https://timeblocks.in/ko">
-  <meta property="og:image" content="https://timeblocks.in/assets/store-hero-1920x1080.png">
+  <meta property="og:image" content="https://timeblocks.in/assets/og/og-ko.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TimeBlocks: 윈도우 PC용 타임블로킹·집중 타이머">
+  <meta name="twitter:image" content="https://timeblocks.in/assets/og/og-ko.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
@@ -31,8 +35,13 @@
     /* Inter has no Hangul: fall back to Windows/macOS Korean system fonts */
     :root { --font-ui: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif; }
     body { word-break: keep-all; }
-    .ko-notice { max-width: 640px; width: 100%; margin: 32px auto 0; text-align: left; }
-    .ko-shot { display: block; width: 100%; height: auto; max-width: 960px; margin: 32px auto 0; border: var(--border) solid var(--hairline); border-radius: var(--radius); }
+    .ko-notice { display: inline-block; max-width: 640px; margin: 0 auto 24px; padding: 6px 12px; border: var(--border) dashed var(--chip); color: var(--secondary); font-size: 13px; }
+    .ko-notice strong { color: var(--text); font-weight: 600; }
+    .hero { padding-top: 40px; }
+    .hero h1 { font-size: clamp(36px, 5vw, 60px); }
+    .hero .demo { margin-top: 24px; }
+    .ko-caption { color: var(--quiet); font-size: 12px; margin-top: 8px; }
+    .hero .cta-row { margin-top: 24px; }
   </style>
   <script type="application/ld+json">
   {
@@ -67,7 +76,7 @@
       <span class="brand-name">TimeBlocks</span>
     </a>
     <nav class="site-nav" aria-label="페이지">
-      <a href="#how">사용 방법</a>
+      <a href="#how">기능</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="/" hreflang="en" lang="en">English</a>
     </nav>
@@ -85,9 +94,30 @@
   <main id="top">
 
     <section class="hero">
-      <p class="chip">Windows 10 &amp; 11 PC용</p>
-      <h1>하루를 블록으로.<br>한 번에 한 블록씩.</h1>
-      <p class="lede">TimeBlocks는 윈도우 PC용 작은 타임블로킹·집중 타이머 앱입니다. 하루를 작업 블록으로 나누고, 한 번에 한 블록에만 집중하고, 하루가 끝나면 시간이 실제로 어디에 쓰였는지 확인하세요.</p>
+      <p class="ko-notice">찾으시던 모바일 플래너 &lsquo;TimeBlocks&rsquo;와는 다른 앱이에요. 이 TimeBlocks는 <strong>윈도우 PC용 집중 타이머</strong>입니다.</p>
+      <h1>이왕 오셨으니,<br>1분만 보고 가세요.</h1>
+      <p class="lede">PC 앞에서 하루를 블록으로 나누고, 한 번에 한 블록에만 집중하고, 저녁에 시간이 실제로 어디에 쓰였는지 확인하는 앱입니다. 영상으로 먼저 보세요.</p>
+
+      <!-- Same demo video as the home page -->
+      <div class="demo" data-demo>
+        <video
+          class="demo-video"
+          src="/assets/demo.mp4"
+          poster="/assets/demo-poster.jpg"
+          playsinline
+          preload="none"
+        ></video>
+        <span class="demo-cursor">
+          <button type="button" class="demo-play" aria-label="데모 영상 재생">
+            <svg class="demo-play-icon" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M0 0v14l12-7z"/>
+            </svg>
+            영상 보기
+          </button>
+        </span>
+      </div>
+      <p class="ko-caption">앱 화면은 영어로 되어 있어요. 영상 길이 1분 30초.</p>
+
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="/download">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
@@ -105,36 +135,45 @@
           Microsoft Store에서 받기
         </a>
       </div>
-      <p class="proof">계정 없음. 클라우드 없음. 데이터는 내 PC에만 저장됩니다.</p>
-
-      <div class="card ko-notice">
-        <h3>찾으시는 앱이 맞나요?</h3>
-        <p>이 TimeBlocks는 SoupApps가 만든 <strong>윈도우 PC 전용 집중 타이머</strong>입니다. iPhone·Android용 캘린더·플래너 앱 &lsquo;TimeBlocks&rsquo;와는 다른 앱이며, 그 앱과 관련이 없습니다. 그 앱의 일정이나 데이터는 이 앱에서 열 수 없습니다.</p>
-      </div>
-
-      <img class="ko-shot" src="../assets/store-hero-1920x1080.png" width="1920" height="1080" alt="하루 일정 블록과 집중 타이머가 보이는 TimeBlocks 화면 (앱 화면은 영어)" loading="lazy">
+      <p class="proof">윈도우 10·11 PC용. 계정 없음. 데이터는 내 PC에만 저장됩니다.</p>
     </section>
 
     <section class="section" id="how">
-      <p class="section-label">사용 방법</p>
-      <h2>계획하고, 집중하고, 돌아보세요.</h2>
-      <div class="cards">
+      <p class="section-label">이 앱이 해 주는 것</p>
+      <h2>PC 앞에서 보내는 하루를, 계획한 대로.</h2>
+      <div class="cards cards-2">
         <div class="card">
           <p class="card-num">01</p>
-          <h3>계획</h3>
-          <p>할 일마다 시간을 정해 블록을 만드세요. 전날 밤에 계획해 두면 다음 날 아침 목록이 기다리고 있습니다.</p>
+          <h3>오늘 꼭 할 3가지만 앞에</h3>
+          <p>할 일마다 시간을 정하고, 오늘의 Top 3를 고르세요. 가장 중요한 일이 늘 맨 위에 있고, 집중할수록 진행 막대가 채워집니다.</p>
         </div>
         <div class="card">
           <p class="card-num">02</p>
-          <h3>집중</h3>
-          <p>한 번에 한 블록만 타이머를 켜세요. 25+5, 30+5, 60+10 중에서 고르면 휴식은 자동으로 시작됩니다.</p>
+          <h3>한 번에 한 블록만 집중</h3>
+          <p>25+5, 30+5, 60+10 중에서 고르면 휴식은 자동으로 시작됩니다. 시작이 어려운 날엔 5분, 10분, 15분짜리 짧은 블록으로 시작하세요.</p>
         </div>
         <div class="card">
           <p class="card-num">03</p>
-          <h3>돌아보기</h3>
-          <p>하루가 끝나면 계획한 시간과 실제로 쓴 시간을 비교한 리포트를 확인하세요. 무엇부터 할지 막막할 때는 다음 작업을 골라 줍니다.</p>
+          <h3>작업 중엔 작게</h3>
+          <p>타이머를 작은 막대와 진행 원으로 줄여, 문서나 PDF 위에 띄워 둘 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <p class="card-num">04</p>
+          <h3>저녁엔 계획 대비 실제</h3>
+          <p>작업마다 계획한 시간, 실제로 쓴 시간, 그 차이를 보여 주는 하루 리포트가 자동으로 쌓입니다. 무엇부터 할지 막막할 때는 지금 시간과 에너지에 맞는 작업을 골라 줍니다.</p>
         </div>
       </div>
+    </section>
+
+    <section class="section" id="fit">
+      <p class="section-label">이런 분께 맞아요</p>
+      <h2>모바일 캘린더 대신, PC에서 집중이 필요하다면.</h2>
+      <div class="cards">
+        <div class="card"><h3>시험 공부하는 학생</h3><p>과목별로 시간을 정해 두고, 저녁에 실제로 얼마나 했는지 확인하세요.</p></div>
+        <div class="card"><h3>혼자 일하는 프리랜서</h3><p>작업마다 걸린 실제 시간이 남아서, 다음 견적이 더 정확해집니다.</p></div>
+        <div class="card"><h3>PC로 일하는 직장인</h3><p>회의 사이 빈 시간에 할 일을 한 블록씩 끝내세요.</p></div>
+      </div>
+      <p class="who-not">맞지 않는 경우: 휴대폰에서 일정을 관리하고 싶거나, 팀과 일정을 공유해야 한다면 다른 앱이 더 잘 맞습니다.</p>
     </section>
 
     <section class="section" id="faq">
@@ -185,6 +224,12 @@
           Microsoft Store에서 받기
         </a>
       </div>
+      <div class="os-nudge" data-os-nudge hidden>
+        <h3>윈도우가 아니신가요? <span data-os-name>Mac</span>용 소식을 가장 먼저 받아 보세요.</h3>
+        <p>Mac·Linux 버전은 원하는 분이 많을수록 빨리 나와요. 이메일을 남겨 주시면 준비됐을 때 딱 한 번 알려 드릴게요.</p>
+        <a class="btn btn-primary" href="https://tally.so/r/kblAOZ" data-interest="ko-bottom-nudge">출시 알림 받기</a>
+        <p class="os-nudge-fine">출시 때 이메일 한 통. 뉴스레터나 스팸은 없습니다.</p>
+      </div>
     </section>
 
   </main>
@@ -197,5 +242,7 @@
     <p class="giant-word" aria-hidden="true">TimeBlocks</p>
   </footer>
 
+  <script src="/demo.js" defer></script>
+  <script src="/platform.js" defer></script>
 </body>
 </html>
