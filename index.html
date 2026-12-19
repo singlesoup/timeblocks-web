@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TimeBlocks — Offline Time Blocking &amp; Pomodoro Timer for Windows</title>
-  <meta name="description" content="TimeBlocks is a lightweight, offline Windows app for time blocking and Pomodoro focus sessions. No cloud, no account. Plan your day in blocks and track planned vs actual hours. Free for Windows 10 and 11.">
+  <meta name="description" content="TimeBlocks is an offline time blocking and Pomodoro timer for Windows 10 and 11. Plan your day in blocks, focus on one, and see planned vs actual hours.">
   <link rel="canonical" href="https://timeblocks.in/">
   <!-- Open Graph / social preview cards -->
   <meta property="og:type" content="website">
@@ -38,12 +38,33 @@
     "@type": "SoftwareApplication",
     "name": "TimeBlocks",
     "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Time management",
     "operatingSystem": "Windows 10, Windows 11",
-    "description": "TimeBlocks is a lightweight, offline Windows app for time blocking and Pomodoro focus sessions. No cloud, no account. Plan your day in blocks and track planned vs actual hours. Free for Windows 10 and 11.",
+    "description": "TimeBlocks is an offline time blocking and Pomodoro timer for Windows 10 and 11. Plan your day in blocks, focus on one, and see planned vs actual hours.",
     "url": "https://timeblocks.in/",
     "downloadUrl": "https://timeblocks.in/download",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "SoupApps" }
+    "installUrl": "https://apps.microsoft.com/detail/9PFRD4P2ZHWS",
+    "softwareVersion": "1.0.3",
+    "image": "https://timeblocks.in/assets/timeblocks-icon.png",
+    "screenshot": "https://timeblocks.in/assets/store-hero-1920x1080.png",
+    "featureList": [
+      "Plan the day in time blocks",
+      "Pomodoro-style focus timer for one block at a time",
+      "End-of-day report of planned vs actual hours",
+      "Suggests the next task when you can't start",
+      "Works offline with no account"
+    ],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+    "publisher": { "@type": "Organization", "name": "SoupApps", "url": "https://timeblocks.in/" },
+    "sameAs": ["https://apps.microsoft.com/detail/9PFRD4P2ZHWS"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TimeBlocks",
+    "url": "https://timeblocks.in/"
   }
   </script>
   <script type="application/ld+json">
@@ -79,7 +100,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm" href="download">
+      <a class="btn btn-primary btn-sm" href="/download">
         <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
           <path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/>
         </svg>
@@ -95,9 +116,9 @@
     <section class="hero">
       <p class="chip">Windows 10 &amp; 11 &middot; Free</p>
       <h1>Own your day.<br>Block by block.</h1>
-      <p class="lede">TimeBlocks is a tiny timer app that turns your day into clear blocks of work. Plan the day, focus on one block at a time, and finish knowing exactly where your hours went.</p>
+      <p class="lede">TimeBlocks is a tiny time blocking and focus timer app for Windows that turns your day into clear blocks of work. Plan the day, focus on one block at a time, and finish knowing exactly where your hours went.</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="download">
+        <a class="btn btn-primary btn-lg" href="/download">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
             <path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/>
           </svg>
@@ -347,7 +368,7 @@
       <h2>Start tomorrow with a plan.</h2>
       <p class="section-lede">Free for Windows 10 &amp; 11. Set up in under a minute.</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="download">
+        <a class="btn btn-primary btn-lg" href="/download">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
             <path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/>
           </svg>
@@ -371,7 +392,7 @@
   <footer class="site-footer">
     <div class="footer-row">
       <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
-      <p><a href="changelog.html">Changelog</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
+      <p><a href="/download">Download</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
     <p class="giant-word" aria-hidden="true">TimeBlocks</p>
   </footer>
