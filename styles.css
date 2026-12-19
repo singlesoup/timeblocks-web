@@ -1256,3 +1256,39 @@ main {
    (the bar carries the same link; closing the bar brings the line back). Phones and unknown OS keep it. */
 html[data-os].has-top-bar .proof-interest,
 html[data-windows] .proof-interest{display:none}
+
+/* Release badge (platform.js RELEASE_BADGE). Sits beside the hero chip on /, above the headline on /ko. */
+.release-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+  padding: var(--s4) var(--s10);
+  margin: 0 var(--s8) var(--s16) 0;
+  border: var(--border) solid var(--strong);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: var(--text-secondary);
+  text-decoration: none;
+}
+.release-badge:hover { background: var(--surface); }
+.release-badge:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
+.release-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #81c784; }
+.release-badge-row .release-badge { margin-right: 0; }
+
+/* Trust tags under the hero and bottom download buttons */
+.trust-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 64px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s8);
+}
+.trust-tags li {
+  padding: var(--s4) var(--s10);
+  border: var(--border) dotted var(--chip);
+  border-radius: var(--radius);
+  color: var(--secondary);
+  font-size: var(--text-secondary);
+}

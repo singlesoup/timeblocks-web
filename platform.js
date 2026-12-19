@@ -21,6 +21,17 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
 // };
 /* =============================================================== */
 
+/* ================= RELEASE BADGE: edit here =================
+   Small "New in x.y.z" link above the hero headline on / and /ko, to the changelog.
+   Keep show: false until the version is live in the Microsoft Store, then flip it to true.
+   At the next release: change version and href, and set show back to true. */
+var RELEASE_BADGE = {
+  show: false,                     // OFF until 1.0.3 is live in the Store
+  version: '1.0.3',
+  href: '/changelog#v1-0-3'
+};
+/* =============================================================== */
+
 (function () {
   'use strict';
 
@@ -53,6 +64,23 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
   }
 
   function init() {
+    var RB = RELEASE_BADGE;
+    var heroH1 = document.querySelector('.hero h1');
+    if (RB && RB.show && heroH1) {
+      var badge = document.createElement('a');
+      badge.className = 'release-badge';
+      badge.href = RB.href;
+      badge.innerHTML = '<span class="release-badge-dot" aria-hidden="true"></span>' +
+        (ko ? RB.version + ' 새 기능 보기' : 'New in ' + RB.version) + ' <span aria-hidden="true">&rarr;</span>';
+      var chip = document.querySelector('.hero .chip');
+      if (chip) chip.parentNode.insertBefore(badge, chip);
+      else {
+        var wrap = document.createElement('div');
+        wrap.className = 'release-badge-row';
+        wrap.appendChild(badge);
+        heroH1.parentNode.insertBefore(wrap, heroH1);
+      }
+    }
     if (os) document.documentElement.setAttribute('data-os', os);
     if (windows) document.documentElement.setAttribute('data-windows', '');
     var name = os === 'mac' ? 'Mac' : 'Linux';
