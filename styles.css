@@ -1181,3 +1181,78 @@ main {
   .diff-cell { border-right: none; border-bottom: var(--border) solid var(--hairline); }
   .diff-cell:last-child { border-bottom: none; }
 }
+
+/* ---------- Top bar and Mac/Linux nudges (platform.js) ---------- */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--s8) var(--s12);
+  padding: var(--s6) 40px var(--s6) var(--s16);
+  background: var(--text);
+  color: var(--ink);
+  font-size: 13px;
+  position: relative;
+  text-align: center;
+}
+
+.top-bar-cta {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.top-bar-close {
+  position: absolute;
+  right: var(--s8);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  padding: var(--s4) var(--s8);
+  cursor: pointer;
+}
+
+.top-bar-cta:focus-visible,
+.top-bar-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.os-nudge {
+  max-width: 560px;
+  margin: 32px auto 0;
+  padding: var(--s16) 20px;
+  border: var(--border) solid var(--strong);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.os-nudge.is-visible { opacity: 1; transform: none; }
+
+.os-nudge h3 { font-size: 17px; font-weight: 600; margin-bottom: var(--s8); }
+.os-nudge p { color: var(--muted); }
+.os-nudge .btn { margin-top: var(--s12); }
+.os-nudge-fine { font-size: var(--text-secondary); color: var(--quiet) !important; margin-top: var(--s8); }
+
+@media (max-width: 560px) {
+  .top-bar { font-size: 12px; gap: var(--s6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-nudge { transition: none; transform: none; }
+}
+
+/* Hero Mac/Linux line: hidden on Windows (not for them), and on Mac/Linux while the top bar shows
+   (the bar carries the same link; closing the bar brings the line back). Phones and unknown OS keep it. */
+html[data-os].has-top-bar .proof-interest,
+html[data-windows] .proof-interest{display:none}
