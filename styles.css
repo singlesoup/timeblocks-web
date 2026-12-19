@@ -1182,15 +1182,15 @@ main {
   .diff-cell:last-child { border-bottom: none; }
 }
 
-/* ---------- Mac/Linux interest nudges (platform.js) ---------- */
+/* ---------- Top bar and Mac/Linux nudges (platform.js) ---------- */
 
-.os-banner {
+.top-bar {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--s8) var(--s12);
-  padding: var(--s8) 40px var(--s8) var(--s16);
+  padding: var(--s6) 40px var(--s6) var(--s16);
   background: var(--text);
   color: var(--ink);
   font-size: 13px;
@@ -1198,7 +1198,7 @@ main {
   text-align: center;
 }
 
-.os-banner-cta {
+.top-bar-cta {
   color: var(--ink);
   font-weight: 600;
   text-decoration: underline;
@@ -1206,7 +1206,7 @@ main {
   cursor: pointer;
 }
 
-.os-banner-close {
+.top-bar-close {
   position: absolute;
   right: var(--s8);
   top: 50%;
@@ -1220,8 +1220,8 @@ main {
   cursor: pointer;
 }
 
-.os-banner-cta:focus-visible,
-.os-banner-close:focus-visible {
+.top-bar-cta:focus-visible,
+.top-bar-close:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -1243,6 +1243,10 @@ main {
 .os-nudge p { color: var(--muted); }
 .os-nudge .btn { margin-top: var(--s12); }
 .os-nudge-fine { font-size: var(--text-secondary); color: var(--quiet) !important; margin-top: var(--s8); }
+
+@media (max-width: 560px) {
+  .top-bar { font-size: 12px; gap: var(--s6); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .os-nudge { transition: none; transform: none; }
