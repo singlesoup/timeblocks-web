@@ -35,6 +35,7 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
     else if (/CrOS/i.test(ua)) os = null;
     else if (/Linux/i.test(uaPlatform) || /Linux|X11/i.test(ua)) os = 'linux';
   }
+  var windows = !mobile && (/Win/i.test(uaPlatform) || /Windows/i.test(ua));
   var ko = (document.documentElement.lang || '').indexOf('ko') === 0;
 
   function track(placement) {
@@ -53,6 +54,7 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
 
   function init() {
     if (os) document.documentElement.setAttribute('data-os', os);
+    if (windows) document.documentElement.setAttribute('data-windows', '');
     var name = os === 'mac' ? 'Mac' : 'Linux';
 
     // Top bar: Mac/Linux notify bar wins; otherwise the announcement, if any

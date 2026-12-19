@@ -1252,6 +1252,7 @@ main {
   .os-nudge { transition: none; transform: none; }
 }
 
-/* The Mac/Linux top bar already carries the interest link, so the hero line steps aside while it shows.
-   If the visitor closes the bar, the hero line comes back. */
-html[data-os].has-top-bar .proof-interest{display:none}
+/* Hero Mac/Linux line: hidden on Windows (not for them), and on Mac/Linux while the top bar shows
+   (the bar carries the same link; closing the bar brings the line back). Phones and unknown OS keep it. */
+html[data-os].has-top-bar .proof-interest,
+html[data-windows] .proof-interest{display:none}
