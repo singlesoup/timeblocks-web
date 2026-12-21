@@ -26,7 +26,7 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
    Keep show: false until the version is live in the Microsoft Store, then flip it to true.
    At the next release: change version and href, and set show back to true. */
 var RELEASE_BADGE = {
-  show: false,                     // OFF until 1.0.3 is live in the Store
+  show: true,                      // ON: 1.0.3 is live in the Store (2026-12-21)
   version: '1.0.3',
   href: '/changelog#v1-0-3'
 };
