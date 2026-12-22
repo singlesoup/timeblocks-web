@@ -42,6 +42,10 @@
     .hero .demo { margin-top: 24px; }
     .ko-caption { color: var(--quiet); font-size: 12px; margin-top: 8px; }
     .hero .cta-row { margin-top: 24px; }
+    .story { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: center; }
+    .story-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: var(--border) solid var(--strong); background: var(--bg); }
+    .story-video:focus-visible { outline: var(--border) solid var(--text); outline-offset: 2px; }
+    @media (max-width: 640px) { .story { grid-template-columns: minmax(0, 1fr); } .story-video { max-width: 300px; margin: 0 auto; } }
   </style>
   <script type="application/ld+json">
   {
@@ -136,6 +140,26 @@
         </a>
       </div>
       <ul class="trust-tags" aria-label="TimeBlocks의 장점"><li>인터넷 없이도 돼요</li><li>계정이 필요 없어요</li><li>추적하지 않아요</li></ul>
+    </section>
+
+    <section class="section story" id="story">
+      <video
+        class="story-video"
+        src="/assets/ko/sungong.mp4"
+        poster="/assets/ko/sungong-poster.jpg"
+        width="720"
+        height="1280"
+        controls
+        playsinline
+        preload="none"
+        aria-label="10시간 앉아 있던 하루의 순공 시간을 재 보는 만화 영상, 한국어 음성과 자막"
+      ></video>
+      <div>
+        <p class="section-label">공부하는 분께</p>
+        <h2>10시간 앉아 있었는데,<br>순공은 몇 시간?</h2>
+        <p class="section-lede">도서관에 10시간 앉아 있던 하루를 집중 타이머로 재 보는 이야기예요. 집중 타이머가 돌아간 시간만 공부로 세고, 쉬는 시간은 따로 보여 줘요.</p>
+        <p class="ko-caption">1분 만화 영상, 한국어 음성과 자막. 영상 속 인물과 숫자는 예시예요.</p>
+      </div>
     </section>
 
     <section class="section" id="how">
