@@ -1,6 +1,11 @@
 /* TimeBlocks design tokens — mirrors DESIGN.md (same system as the desktop widget).
    Black and white only. 1px borders. Square corners. */
 
+/* Fonts come from this site, not from Google Fonts. Licences: assets/fonts/*-OFL.txt */
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/plex-mono-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/plex-mono-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
 :root {
   /* ---------- color ---------- */
   --bg: #121212;            /* page background */

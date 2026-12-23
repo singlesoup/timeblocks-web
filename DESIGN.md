@@ -62,4 +62,14 @@ The desktop app’s planned-vs-actual difference colors are the only non-gray ac
 
 ## Space
 
-4, 6, 8, 10, 12, and 16px are the steps. Sections sit 30px apart.
+4, 6, 8, 10, 12, and 16px are the steps. Sections sit 30px apart. The home page uses its own, larger spacing.
+
+## Home page (from 1.0.4)
+
+`index.html` and `ko/index.html` use `home.css` on top of `styles.css`.
+
+- **Dark asks, light answers.** Problems sit on `#121212`, answers on off-white `#f1f1ef` with `#121212` text, `#4a4a4a` muted text and `#c9c9c5` hairlines. The demo video works the same way.
+- **Large type.** Inter 600, letter-spacing `-0.04em`, line height about 1. Body text on this page is 16px or more.
+- **Real screens.** App pictures in `assets/app/` are captures of the real 1.0.4 page with example days. They keep the app's own colours and round corners; the website around them stays square. Take new captures when the app changes.
+- **One label.** `.tag` marks Pro, Free and Beta.
+- Fonts are served from `assets/fonts/`, not from Google.

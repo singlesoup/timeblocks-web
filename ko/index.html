@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimeBlocks for Windows — 윈도우 PC용 타임블로킹·뽀모도로 타이머</title>
-  <meta name="description" content="윈도우 10·11 PC에서 쓰는 오프라인 타임블로킹·집중 타이머예요. 하루를 블록으로 계획하고, 한 블록씩 집중하고, 계획 대비 실제 시간을 확인하세요. 계정이 필요 없어요.">
+  <title>TimeBlocks — 윈도우·Mac용 타임블로킹·집중 타이머</title>
+  <meta name="description" content="하루를 블록으로 계획하고, 한 번에 하나만 집중하고, 시간이 실제로 어디에 쓰였는지 확인하세요. 윈도우와 Mac용 오프라인 타임블로킹·집중 타이머예요. 무료이고 계정이 필요 없어요.">
   <link rel="canonical" href="https://timeblocks.in/ko">
   <link rel="alternate" hreflang="en" href="https://timeblocks.in/">
   <link rel="alternate" hreflang="ko" href="https://timeblocks.in/ko">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TimeBlocks">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="TimeBlocks for Windows — 윈도우 PC용 타임블로킹·뽀모도로 타이머">
-  <meta property="og:description" content="하루를 블록으로 계획하고, 한 블록씩 집중하고, 계획 대비 실제 시간을 확인하세요. 윈도우 10·11용, 오프라인, 계정 불필요.">
+  <meta property="og:title" content="TimeBlocks — 윈도우·Mac용 타임블로킹·집중 타이머">
+  <meta property="og:description" content="하루를 블록으로 계획하고, 한 번에 하나만 집중하고, 시간이 실제로 어디에 쓰였는지 확인하세요. 윈도우와 Mac용 오프라인 타임블로킹·집중 타이머예요. 무료이고 계정이 필요 없어요.">
   <meta property="og:url" content="https://timeblocks.in/ko">
   <meta property="og:image" content="https://timeblocks.in/assets/og/og-ko.png">
   <meta property="og:image:width" content="1200">
@@ -25,12 +25,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../styles.center-trial.css">
+  <link rel="stylesheet" href="../home.css">
   <style>
     /* Inter has no Hangul: fall back to Windows/macOS Korean system fonts */
     :root { --font-ui: "Inter", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", sans-serif; }
@@ -52,16 +50,15 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TimeBlocks",
-    "alternateName": "TimeBlocks for Windows PC",
-    "inLanguage": "ko",
+        "inLanguage": "ko",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Windows 10, Windows 11",
-    "description": "윈도우 10·11 PC에서 쓰는 오프라인 타임블로킹·집중 타이머예요. 하루를 블록으로 계획하고, 한 블록씩 집중하고, 계획 대비 실제 시간을 확인하세요.",
+    "operatingSystem": "Windows 10, Windows 11, macOS 14",
+    "description": "하루를 블록으로 계획하고, 한 번에 하나만 집중하고, 시간이 실제로 어디에 쓰였는지 확인하세요. 윈도우와 Mac용 오프라인 타임블로킹·집중 타이머예요. 무료이고 계정이 필요 없어요.",
     "url": "https://timeblocks.in/ko",
     "downloadUrl": "https://timeblocks.in/download",
     "installUrl": "https://apps.microsoft.com/detail/9PFRD4P2ZHWS",
-    "softwareVersion": "1.0.3",
-    "screenshot": "https://timeblocks.in/assets/store-hero-1920x1080.png",
+    "softwareVersion": "1.0.4",
+    "screenshot": "https://timeblocks.in/assets/demo-1-0-4-poster.jpg",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
     "publisher": { "@type": "Organization", "name": "SoupApps", "url": "https://timeblocks.in/" }
   }
@@ -71,78 +68,50 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="home ko">
 
   <header class="site-header">
     <div class="header-inner">
-    <a class="brand" href="/ko" aria-label="TimeBlocks 홈">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="brand-name">TimeBlocks</span>
-    </a>
-    <nav class="site-nav" aria-label="페이지">
-      <a href="#how">기능</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a href="/" hreflang="en" lang="en">English</a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn btn-primary btn-sm" href="/download">
-        <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/>
-        </svg>
-        다운로드
+      <a class="brand" href="/ko" aria-label="TimeBlocks 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">TimeBlocks</span>
       </a>
-    </div>
+      <nav class="site-nav" aria-label="페이지">
+        <a href="#how">기능</a>
+        <a href="#pro">무료와 Pro</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="/" hreflang="en" lang="en">English</a>
+      </nav>
+      <div class="header-actions"><a class="btn btn-primary btn-sm" href="/download" data-cta-header>다운로드</a></div>
     </div>
   </header>
 
   <main id="top">
-
-    <section class="hero">
-      <p class="ko-notice">찾으시던 모바일 플래너 &lsquo;TimeBlocks&rsquo;와는 다른 앱이에요. 이 TimeBlocks는 <strong>윈도우 PC용 집중 타이머</strong>예요.</p>
+    <section class="hero wrap">
+      <p class="ko-notice">찾으시던 모바일 플래너 &lsquo;TimeBlocks&rsquo;와는 다른 앱이에요. 이 TimeBlocks는 <strong>컴퓨터용 집중 타이머</strong>예요.</p>
       <h1>이왕 오셨으니,<br>1분만 보고 가세요.</h1>
-      <p class="lede">PC 앞에서 하루를 블록으로 나누고, 한 번에 한 블록에만 집중하고, 저녁에 시간이 실제로 어디에 쓰였는지 확인하는 앱이에요. 영상으로 먼저 보세요.</p>
-
+      <p class="lede">하루를 블록으로 나누고, 한 번에 하나만 집중하고, 저녁에 시간이 실제로 어디에 쓰였는지 확인하세요.</p>
+      <div class="cta-row" data-cta>
+        <a class="btn btn-primary btn-lg" href="/download" data-cta-win><svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/></svg> 윈도우용 다운로드</a>
+        <a class="btn btn-lg" href="/download/mac" data-cta-mac><svg class="btn-icon" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" d="M2.5 1.5h11v8h-11zM.5 12h15"/></svg> Mac용 다운로드 <span class="tag">베타</span></a>
+      </div>
+      <p class="store-line">윈도우 10·11: <a href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=website-ko"><svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="#f25022" d="M0 0h6.5v6.5H0z"/><path fill="#7fba00" d="M7.5 0H14v6.5H7.5z"/><path fill="#00a4ef" d="M0 7.5h6.5V14H0z"/><path fill="#ffb900" d="M7.5 7.5H14V14H7.5z"/></svg> Microsoft Store에서 받기</a></p>
+      <p class="phone-line">TimeBlocks는 컴퓨터에서 실행돼요. 컴퓨터에서 <strong>timeblocks.in/ko</strong>를 열어 다운로드하세요.</p>
+      <ul class="facts"><li>무료</li><li>계정 없음</li><li>인터넷 없이도 가능</li></ul>
       <!-- Same demo video as the home page -->
       <div class="demo" data-demo>
-        <video
-          class="demo-video"
-          src="/assets/demo.mp4"
-          poster="/assets/demo-poster.jpg"
-          playsinline
-          preload="none"
-        ></video>
+        <video class="demo-video" src="/assets/demo-1-0-4.mp4" poster="/assets/demo-1-0-4-poster.jpg" playsinline preload="none"></video>
         <span class="demo-cursor">
-          <button type="button" class="demo-play" aria-label="데모 영상 재생">
-            <svg class="demo-play-icon" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false">
-              <path fill="currentColor" d="M0 0v14l12-7z"/>
-            </svg>
+          <button type="button" class="demo-play" aria-label="데모 영상 재생, 28초, 소리 있음">
+            <svg class="demo-play-icon" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0v14l12-7z"/></svg>
             영상 보기
           </button>
         </span>
       </div>
-      <p class="ko-caption">앱 화면은 영어로 되어 있어요. 영상 길이 1분 30초.</p>
-
-      <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="/download">
-          <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/>
-          </svg>
-          윈도우용 다운로드
-        </a>
-        <a class="btn btn-lg" href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=website-ko">
-          <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-            <path fill="#f25022" d="M0 0h6.5v6.5H0z"/>
-            <path fill="#7fba00" d="M7.5 0H14v6.5H7.5z"/>
-            <path fill="#00a4ef" d="M0 7.5h6.5V14H0z"/>
-            <path fill="#ffb900" d="M7.5 7.5H14V14H7.5z"/>
-          </svg>
-          Microsoft Store에서 받기
-        </a>
-      </div>
-      <ul class="trust-tags" aria-label="TimeBlocks의 장점"><li>인터넷 없이도 돼요</li><li>계정이 필요 없어요</li><li>추적하지 않아요</li></ul>
+      <p class="fine">앱 화면은 영어로 되어 있어요. 영상 길이 28초.</p>
     </section>
 
-    <section class="section story" id="story">
+    <section class="band story-band" id="story"><div class="wrap story">
       <video
         class="story-video"
         src="/assets/ko/sungong.mp4"
@@ -155,112 +124,91 @@
         aria-label="10시간 앉아 있던 하루의 순공 시간을 재 보는 만화 영상, 한국어 음성과 자막"
       ></video>
       <div>
-        <p class="section-label">공부하는 분께</p>
-        <h2>10시간 앉아 있었는데,<br>순공은 몇 시간?</h2>
-        <p class="section-lede">도서관에 10시간 앉아 있던 하루를 집중 타이머로 재 보는 이야기예요. 집중 타이머가 돌아간 시간만 공부로 세고, 쉬는 시간은 따로 보여 줘요.</p>
-        <p class="ko-caption">1분 만화 영상, 한국어 음성과 자막. 영상 속 인물과 숫자는 예시예요.</p>
+        <h2 class="big">10시간 앉아 있었는데,<br>순공은 몇 시간?</h2>
+        <p class="sub">도서관에 10시간 앉아 있던 하루를 집중 타이머로 재 보는 이야기예요. 집중 타이머가 돌아간 시간만 공부로 세고, 쉬는 시간은 따로 보여 줘요.</p>
+        <p class="fine">1분 만화 영상, 한국어 음성과 자막. 영상 속 인물과 숫자는 예시예요.</p>
+      </div>
+    </div></section>
+
+
+    <section id="how" aria-label="기능">
+      <div class="moment">
+        <div class="ask"><h2>무엇부터 할지 막막한가요?</h2><p>지금 쓸 수 있는 시간과 에너지를 알려 주세요. 그에 맞는 할 일 하나를 골라 주고, 이유도 보여 줘요.</p></div>
+        <div class="answer"><img src="/assets/app/next-up.webp" width="936" height="414" alt="TimeBlocks가 추천한 다음 할 일: Write report, 계획 1시간" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="moment">
+        <div class="ask"><h2>한 가지에 집중하기 어렵나요?</h2><p>타이머를 작게 줄이면 문서나 PDF 위에 계속 떠 있어요. 지금 하는 일과 남은 시간이 늘 보이고, 휴식은 자동으로 시작돼요.</p></div>
+        <div class="answer"><img src="/assets/app/clock-default-default.webp" width="900" height="660" alt="집중 중인 TimeBlocks 타이머" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="moment">
+        <div class="ask"><h2>하루가 어디로 갔는지 모르겠나요?</h2><p>따로 기록하지 않아도 돼요. 계획한 시간 옆에 실제로 쓴 시간이 자동으로 남아요. 1시간을 계획했는데, 실제로는 1시간 40분.</p></div>
+        <div class="answer"><img src="/assets/app/planned-vs-done.webp" width="1000" height="767" alt="할 일마다 계획한 시간과 실제로 쓴 시간" loading="lazy" decoding="async"></div>
       </div>
     </section>
 
-    <section class="section" id="how">
-      <p class="section-label">이 앱이 해 주는 것</p>
-      <h2>PC 앞에서 보내는 하루를, 계획한 대로.</h2>
-      <div class="cards cards-2">
-        <div class="card">
-          <p class="card-num">01</p>
-          <h3>오늘 꼭 할 3가지만 앞에</h3>
-          <p>할 일마다 시간을 정하고, 오늘의 Top 3를 고르세요. 가장 중요한 일이 늘 맨 위에 있고, 집중할수록 진행 막대가 채워져요.</p>
+    <section class="band" id="pro">
+      <div class="wrap">
+        <h2 class="big">매일 무료로. 더 원하면 한 번만 결제.</h2>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3><p class="price">$0</p><p>하루를 계획하고 끝내는 데 필요한 모든 것.</p>
+            <ul><li>자동 휴식이 있는 집중 타이머</li><li>항상 위에 떠 있는 작은 타이머</li><li>계획, Top 3, 태그</li><li>다음 할 일 추천</li><li>하루 리포트</li><li>알림, 백업과 복원</li></ul>
+            <a class="btn btn-lg" href="/download" data-cta-plan>무료 다운로드</a>
+          </div>
+          <div class="plan plan-pro">
+            <h3>Pro</h3><p class="price">$9.99 <span>한 번</span></p><p>구독이 아니에요.</p>
+            <ul><li>Free의 모든 기능</li><li>주간·월간 리포트</li><li>플립 시계와 도트 시계</li><li>시계 글꼴과 테마</li><li>집중 사운드</li><li>기기 3대까지, 만료 없음</li></ul>
+            <p class="how-buy">앱의 <strong>Settings</strong>에서 <strong>Buy Pro</strong>를 누르세요. 윈도우 10·11용.</p>
+          </div>
         </div>
-        <div class="card">
-          <p class="card-num">02</p>
-          <h3>한 번에 한 블록만 집중</h3>
-          <p>25+5, 30+5, 60+10 중에서 고르면 휴식은 자동으로 시작돼요. 시작이 어려운 날엔 5분, 10분, 15분짜리 짧은 블록으로 시작하세요.</p>
-        </div>
-        <div class="card">
-          <p class="card-num">03</p>
-          <h3>작업 중엔 작게</h3>
-          <p>타이머를 작은 막대와 진행 원으로 줄여, 문서나 PDF 위에 띄워 둘 수 있어요.</p>
-        </div>
-        <div class="card">
-          <p class="card-num">04</p>
-          <h3>저녁엔 계획 대비 실제</h3>
-          <p>작업마다 계획한 시간, 실제로 쓴 시간, 그 차이를 보여 주는 하루 리포트가 자동으로 쌓여요. 무엇부터 할지 막막할 때는 지금 시간과 에너지에 맞는 작업을 골라 줘요.</p>
-        </div>
+        <p class="fine">세금은 결제 전에 결제 화면에서 보여 줘요. 7일 안에 이메일을 보내면 환불해 드려요. <a href="/terms#refunds" hreflang="en">환불 정책(영어)</a></p>
       </div>
     </section>
 
-    <section class="section" id="fit">
-      <p class="section-label">이런 분께 맞아요</p>
-      <h2>모바일 캘린더 대신, PC에서 집중이 필요하다면.</h2>
-      <div class="cards">
-        <div class="card"><h3>시험 공부하는 학생</h3><p>과목별로 시간을 정해 두고, 저녁에 실제로 얼마나 했는지 확인하세요.</p></div>
-        <div class="card"><h3>혼자 일하는 프리랜서</h3><p>작업마다 걸린 실제 시간이 남아서, 다음 견적이 더 정확해져요.</p></div>
-        <div class="card"><h3>PC로 일하는 직장인</h3><p>회의 사이 빈 시간에 할 일을 한 블록씩 끝내세요.</p></div>
+    <section class="band light" id="fit">
+      <div class="wrap">
+        <h2 class="big">이런 분께 맞아요.</h2>
+        <div class="three">
+          <div><h3>시험 공부하는 학생</h3><p>과목별로 시간을 정해 두고, 저녁에 실제로 얼마나 했는지 확인하세요.</p></div>
+          <div><h3>혼자 일하는 프리랜서</h3><p>작업마다 걸린 실제 시간이 남아서, 다음 견적이 더 정확해져요.</p></div>
+          <div><h3>컴퓨터로 일하는 직장인</h3><p>회의 사이 빈 시간에 할 일을 한 블록씩 끝내세요.</p></div>
+        </div>
+        <p class="fine">휴대폰에서 일정을 관리하거나 팀과 일정을 공유해야 한다면 다른 앱이 더 잘 맞아요.</p>
       </div>
-      <p class="who-not">맞지 않는 경우: 휴대폰에서 일정을 관리하고 싶거나, 팀과 일정을 공유해야 한다면 다른 앱이 더 잘 맞아요.</p>
     </section>
 
-    <section class="section" id="faq">
-      <p class="section-label">자주 묻는 질문</p>
-      <h2>짧은 답변.</h2>
-      <div class="faq">
-        <div class="faq-item">
-          <h3>무료인가요?</h3>
-          <p>네. 무료로 다운로드해서 바로 쓸 수 있고, 계정도 필요 없어요.</p>
-        </div>
-        <div class="faq-item">
-          <h3>모바일 TimeBlocks 앱과 동기화되나요?</h3>
-          <p>아니요. 서로 다른 앱이라 동기화되지 않아요. 이 앱은 윈도우 PC에서만 실행돼요.</p>
-        </div>
-        <div class="faq-item">
-          <h3>한국어를 지원하나요?</h3>
-          <p>앱 화면은 현재 영어예요. 메뉴가 단순해서 영어가 익숙하지 않아도 쓰기 어렵지 않아요.</p>
-        </div>
-        <div class="faq-item">
-          <h3>데이터는 어디에 저장되나요?</h3>
-          <p>모든 데이터는 내 PC에만 저장돼요. 클라우드도, 로그인도 없어요.</p>
-        </div>
-        <div class="faq-item">
-          <h3>설치할 때 &lsquo;Windows의 PC 보호&rsquo; 창이 떠요.</h3>
-          <p>설치 파일에 아직 코드 서명이 없어서 나오는 안내예요. <strong>추가 정보</strong>를 누른 뒤 <strong>실행</strong>을 누르세요. Microsoft Store에서 받으면 이 창이 나오지 않아요.</p>
+    <section class="band" id="faq">
+      <div class="wrap private">
+        <h2 class="big">자주 묻는 질문</h2>
+        <div class="qa">
+          <details><summary>무료인가요?</summary><p>네. 타이머, 계획, Top 3, 알림, 하루 리포트는 기간 제한 없이 무료예요. Pro는 원할 때만 한 번 결제하는 선택 사항이에요.</p></details>
+          <details><summary>Pro는 구독인가요?</summary><p>아니요. 한 번만 결제하면 돼요. 라이선스 키는 만료되지 않고 기기 3대까지 쓸 수 있어요.</p></details>
+          <details><summary>모바일 TimeBlocks 앱과 동기화되나요?</summary><p>아니요. 서로 다른 앱이라 동기화되지 않아요. 이 앱은 컴퓨터에서만 실행돼요.</p></details>
+          <details><summary>한국어를 지원하나요?</summary><p>앱 화면은 현재 영어예요. 메뉴가 단순해서 영어가 익숙하지 않아도 쓰기 어렵지 않아요.</p></details>
+          <details><summary>데이터는 어디에 저장되나요?</summary><p>할 일과 리포트는 내 컴퓨터에만 저장돼요. 클라우드도, 로그인도 없어요.</p></details>
+          <details><summary>Mac에서도 되나요?</summary><p>네, 베타 버전이 있어요. Apple 칩(M1 이상)과 macOS 14 이상이 필요해요.</p></details>
+          <details><summary>설치할 때 ‘Windows의 PC 보호’ 창이 떠요.</summary><p>설치 파일에 아직 코드 서명이 없어서 나오는 안내예요. ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요. Microsoft Store에서 받으면 이 창이 나오지 않아요.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="section download" id="download">
-      <p class="section-label">TimeBlocks 받기</p>
-      <h2>내일은 계획을 가지고 시작하세요.</h2>
-      <p class="section-lede">윈도우 10·11용. 1분이면 설치돼요. 다운로드 안내 페이지는 영어예요.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="/download">
-          <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/>
-          </svg>
-          윈도우용 다운로드
-        </a>
-        <a class="btn btn-lg" href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=website-ko">
-          <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-            <path fill="#f25022" d="M0 0h6.5v6.5H0z"/>
-            <path fill="#7fba00" d="M7.5 0H14v6.5H7.5z"/>
-            <path fill="#00a4ef" d="M0 7.5h6.5V14H0z"/>
-            <path fill="#ffb900" d="M7.5 7.5H14V14H7.5z"/>
-          </svg>
-          Microsoft Store에서 받기
-        </a>
+    <section class="band last" id="download">
+      <div class="wrap">
+        <h2 class="huge">내일은 계획을 가지고 시작하세요.</h2>
+        <div class="cta-row" data-cta>
+        <a class="btn btn-primary btn-lg" href="/download" data-cta-win><svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/></svg> 윈도우용 다운로드</a>
+        <a class="btn btn-lg" href="/download/mac" data-cta-mac><svg class="btn-icon" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" d="M2.5 1.5h11v8h-11zM.5 12h15"/></svg> Mac용 다운로드 <span class="tag">베타</span></a>
       </div>
-      <div class="os-nudge" data-os-nudge hidden>
-        <h3>윈도우가 아니신가요? <span data-os-name>Mac</span>용 소식을 가장 먼저 받아 보세요.</h3>
-        <p>Mac·Linux 버전은 원하는 분이 많을수록 빨리 나와요. 이메일을 남겨 주시면 준비됐을 때 딱 한 번 알려 드릴게요.</p>
-        <a class="btn btn-primary" href="https://tally.so/r/kblAOZ" data-interest="ko-bottom-nudge">출시 알림 받기</a>
-        <p class="os-nudge-fine">출시 때 이메일 한 통. 뉴스레터나 스팸은 없어요.</p>
+      <p class="store-line">윈도우 10·11: <a href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=website-ko"><svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="#f25022" d="M0 0h6.5v6.5H0z"/><path fill="#7fba00" d="M7.5 0H14v6.5H7.5z"/><path fill="#00a4ef" d="M0 7.5h6.5V14H0z"/><path fill="#ffb900" d="M7.5 7.5H14V14H7.5z"/></svg> Microsoft Store에서 받기</a></p>
+      <p class="phone-line">TimeBlocks는 컴퓨터에서 실행돼요. 컴퓨터에서 <strong>timeblocks.in/ko</strong>를 열어 다운로드하세요.</p>
+        <p class="linux-line" data-linux hidden>Linux를 쓰시나요? <a href="https://tally.so/r/kblAOZ" data-interest="ko-bottom-nudge">Linux용이 나오면 이메일 한 통을 보내 드릴게요</a>.</p>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/" hreflang="en">English</a> &middot; <a href="/download">다운로드</a> &middot; <a href="/changelog">변경 내역</a> &middot; <a href="/privacy">개인정보 처리방침</a> &middot; <a href="/terms" hreflang="en">이용약관</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
     <p class="giant-word" aria-hidden="true">TimeBlocks</p>
