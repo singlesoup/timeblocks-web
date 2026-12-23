@@ -26,9 +26,6 @@
 .store-line { color: var(--muted); font-size: 14px; }
 .store-line a { color: var(--text); text-underline-offset: 3px; white-space: nowrap; }
 .store-line svg { display: inline-block; vertical-align: -2px; }
-.phone-line { display: none; color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 34ch; margin: 0 auto; }
-[data-phone] .home .cta-row, [data-phone] .home .store-line { display: none; }
-[data-phone] .home .phone-line { display: block; }
 .facts { display: flex; justify-content: center; gap: 24px; margin-top: 20px !important; color: var(--muted); font-size: 14px; }
 .home .hero .demo { margin: 56px auto 0; }
 .release-badge-row { margin-bottom: 24px; }

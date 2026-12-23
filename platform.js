@@ -1,7 +1,7 @@
 /* Release badge, announcement bar, and the right download button for each computer. Plain JS.
    - Detects Mac or Linux desktops (not Android, iPhone, iPad or ChromeOS).
    - On a Mac, puts the Mac download first and points the header and plan buttons at it.
-   - On a phone, says to open the site on a computer (html[data-phone], see home.css).
+   - On a phone, offers "Send to my computer" instead of a download (html[data-phone], styles.css).
    - On Linux, shows the interest line ([data-linux]).
    - Tags every interest-form link ([data-interest="placement"]) with ?source=placement
      and sends a Vercel Analytics event on click, so placements can be compared. */
@@ -62,6 +62,25 @@ var RELEASE_BADGE = {
     a.addEventListener('click', function () { track(placement); });
   }
 
+  // "Send to my computer": the phone's own share menu, or else the link is copied
+  function send(button) {
+    var url = 'https://timeblocks.in/' + (ko ? 'ko' : '');
+    var note = button.parentNode.querySelector('.send-note');
+    function say(text) { note.textContent = text; }
+    function copy() {
+      var typeIt = ko ? '컴퓨터에서 timeblocks.in/ko 를 열어 주세요.' : 'On your computer, open timeblocks.in';
+      if (!navigator.clipboard) { say(typeIt); return; }
+      navigator.clipboard.writeText(url).then(function () {
+        say(ko ? '링크를 복사했어요. 나에게 보내 주세요.' : 'Link copied. Paste it in a message to yourself.');
+      }, function () { say(typeIt); });
+    }
+    say('');
+    if (!navigator.share) { copy(); return; }
+    navigator.share({ title: 'TimeBlocks', url: url }).catch(function (e) {
+      if (e && e.name !== 'AbortError') copy(); // AbortError: the person closed the menu
+    });
+  }
+
   function init() {
     var RB = RELEASE_BADGE;
     var heroH1 = document.querySelector('.hero h1');
@@ -82,7 +101,10 @@ var RELEASE_BADGE = {
     }
     if (os) document.documentElement.setAttribute('data-os', os);
     if (windows) document.documentElement.setAttribute('data-windows', '');
-    if (mobile) document.documentElement.setAttribute('data-phone', '');
+    if (mobile) {
+      document.documentElement.setAttribute('data-phone', '');
+      document.querySelectorAll('[data-send]').forEach(function (b) { b.addEventListener('click', function () { send(b); }); });
+    }
 
     if (os === 'mac') {
       document.querySelectorAll('[data-cta]').forEach(function (row) {
