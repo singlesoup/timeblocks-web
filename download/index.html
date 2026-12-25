@@ -31,6 +31,8 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Not deferred: html[data-phone] must be set before the installer frame below -->
+  <script src="/send.js"></script>
 </head>
 <body class="dl-page">
 
@@ -47,22 +49,33 @@
   <main>
     <div class="dl">
       <span class="brand-mark dl-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <h1>TimeBlocks is on its way.</h1>
-      <p class="dl-note"><strong>TimeBlocks-Setup.exe</strong> will be in your Downloads folder in a moment.</p>
-      <p class="dl-note">If it doesn&rsquo;t start, <a href="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe">download it here</a>.</p>
+      <!-- Phones and tablets only (send.js) -->
+      <div class="dl-phone">
+        <h1>Open this on your laptop.</h1>
+        <p class="dl-note">The installer is for Windows, so it won&rsquo;t open on a phone. Send yourself the link instead.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="/download">Download for Windows</a>
+        </div>
+      </div>
 
-      <div class="dl-steps">
-        <div class="dl-step">
-          <span class="dl-num" aria-hidden="true">1</span>
-          <p>Open <strong>TimeBlocks-Setup.exe</strong> from your Downloads. The wizard is titled <strong>Setup - TimeBlocks</strong>. It installs for your Windows user and does not ask you to pick a folder.</p>
-        </div>
-        <div class="dl-step">
-          <span class="dl-num" aria-hidden="true">2</span>
-          <p>If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The installer is not code-signed yet.</p>
-        </div>
-        <div class="dl-step">
-          <span class="dl-num" aria-hidden="true">3</span>
-          <p><strong>TimeBlocks opens as soon as it&rsquo;s installed.</strong></p>
+      <div class="dl-computer">
+        <h1>TimeBlocks is on its way.</h1>
+        <p class="dl-note"><strong>TimeBlocks-Setup.exe</strong> will be in your Downloads folder in a moment.</p>
+        <p class="dl-note">If it doesn&rsquo;t start, <a href="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe">download it here</a>.</p>
+
+        <div class="dl-steps">
+          <div class="dl-step">
+            <span class="dl-num" aria-hidden="true">1</span>
+            <p>Open <strong>TimeBlocks-Setup.exe</strong> from your Downloads. The wizard is titled <strong>Setup - TimeBlocks</strong>. It installs for your Windows user and does not ask you to pick a folder.</p>
+          </div>
+          <div class="dl-step">
+            <span class="dl-num" aria-hidden="true">2</span>
+            <p>If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The installer is not code-signed yet.</p>
+          </div>
+          <div class="dl-step">
+            <span class="dl-num" aria-hidden="true">3</span>
+            <p><strong>TimeBlocks opens as soon as it&rsquo;s installed.</strong></p>
+          </div>
         </div>
       </div>
 
@@ -70,8 +83,13 @@
     </div>
   </main>
 
-  <!-- Hidden iframe starts the installer on load without leaving this page -->
-  <iframe class="dl-launch" src="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe" title="Start TimeBlocks download" hidden tabindex="-1" aria-hidden="true"></iframe>
+  <!-- Hidden iframe starts the installer on load without leaving this page. Not on phones. -->
+  <script>
+    if (!document.documentElement.hasAttribute('data-phone')) {
+      document.write('<iframe class="dl-launch" src="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe" title="Start TimeBlocks download" hidden tabindex="-1" aria-hidden="true"><\/iframe>');
+    }
+  </script>
+  <noscript><iframe class="dl-launch" src="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe" title="Start TimeBlocks download" hidden tabindex="-1" aria-hidden="true"></iframe></noscript>
 
   <footer class="site-footer">
     <div class="footer-row">
