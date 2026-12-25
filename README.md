@@ -80,6 +80,7 @@ Plain HTML and CSS. No build step, no framework:
 - `index.html` — page structure and copy
 - `tokens.css` — design tokens (colors, type, spacing)
 - `styles.css` — everything else
+- `send.js` — on phones, turns Download buttons into "Send to my laptop"
 
 The design system is strictly monochrome: near-black background, off-white text, hairline borders, square corners. If it isn't black, white, or gray, it doesn't go on the page.
 
