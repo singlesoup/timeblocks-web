@@ -10,6 +10,8 @@ This replaces the older home page rules below (sections, hero chip, Windows-only
 - [ ] TimeBlocks 1.0.4 for Windows is released, and the changelog shows `#v1-0-4` (the release adds it by itself)
 - [ ] `TimeBlocks-mac.dmg` is attached to the latest release here. Until then `/download/mac` leads to a missing file
 - [ ] The live Dodo payment works, and "Buy Pro" shows in the app
+- [ ] App PR 34 (17 focus sounds, three of them free) is in 1.0.4. If not, change the sound lines in Free and Pro, the questions, the guides and the terms
+- [ ] `EARLY50` and `INDIA50` both work at checkout. When one is used up or expires, turn it off at the top of `price.js`
 - [ ] The owner has decided about Pro on the Mac beta. The page says Pro is for Windows 10 and 11
 - [ ] A qualified person has read `/privacy` and `/terms`; set the "Effective" date in `privacy.html` to the day of merging
 

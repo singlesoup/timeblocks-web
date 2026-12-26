@@ -41,7 +41,7 @@ Windows 10 &amp; 11 · Free · No account · Data stays on your PC
 - **Session log** and remarks capture how each day went, not just what you did
 - **No account, no cloud, no tracking** — your data never leaves your PC
 
-Free to use, with an optional one-time Pro upgrade ($9.99) for week and month reports, clock styles, themes and focus sounds. No account, no cloud, no tracking. Your tasks stay on your computer. Windows 10 & 11, and a [Mac beta](https://timeblocks.in/download/mac).
+Free to use, with an optional one-time Pro upgrade ($9.99) for week and month reports, clock styles, themes and all the focus sounds. No account, no cloud, no tracking. Your tasks stay on your computer. Windows 10 & 11, and a [Mac beta](https://timeblocks.in/download/mac).
 
 ## How it works
 

@@ -96,7 +96,7 @@
    "name": "Is it really free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. The timer, planning, Top 3, reminders and daily reports are free, with no time limit and no account. Pro is an optional one-time payment for week and month reports, clock styles, themes and focus sounds."
+    "text": "Yes. The timer, planning, Top 3, reminders, daily reports and three focus sounds are free, with no time limit and no account. Pro is an optional one-time payment for week and month reports, clock styles, themes and all the focus sounds."
    }
   },
   {
@@ -104,7 +104,7 @@
    "name": "Is Pro a subscription?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. You pay $9.99 once (₹299 in India). Your licence key does not expire and works on up to 3 devices."
+    "text": "No. You pay once: $9.99, or $4.99 for the first 50 buyers. The price can differ by country, and the final price is shown at checkout. Your licence key does not expire and works on up to 3 devices."
    }
   },
   {
@@ -291,11 +291,11 @@
         <div class="sounds" data-sounds>
           <div>
             <h3>Sounds that help you stay in&nbsp;it</h3>
-            <p>Mix them as you like. In the app they start with your focus block and stop when it ends.</p>
+            <p>In the app they start with your focus block and stop when it ends. Rain, Ocean and White noise are free, one at a time. The other sounds, and mixing them, are part of Pro.</p>
           </div>
           <div class="sound-box">
             <button type="button" class="btn btn-primary btn-lg" data-sound-play aria-pressed="false">Play sound</button>
-            <div role="group" aria-label="Sounds"><button type="button" class="pick" data-layer="pink" aria-pressed="true">Pink noise</button><button type="button" class="pick" data-layer="pulse" aria-pressed="true">Pulse</button><button type="button" class="pick" data-layer="binaural" aria-pressed="false">Binaural</button></div>
+            <div role="group" aria-label="Sounds"><button type="button" class="pick" data-layer="pink" aria-pressed="true">Pink noise</button><button type="button" class="pick" data-layer="chord" aria-pressed="true">Warm chord</button><button type="button" class="pick" data-layer="binaural" aria-pressed="false">Binaural</button></div>
             <p class="fine">Binaural needs headphones.</p>
           </div>
         </div>
@@ -336,14 +336,14 @@
             <h3>Free</h3>
             <p class="price">$0</p>
             <p>Everything you need to plan and finish your day.</p>
-            <ul><li>Focus timer with automatic breaks</li><li>Small timer, always on top</li><li>Planning, Top 3 and tags</li><li>Picks your next task</li><li>Daily reports</li><li>Reminders, backup and restore</li></ul>
+            <ul><li>Focus timer with automatic breaks</li><li>Small timer, always on top</li><li>Planning, Top 3 and tags</li><li>Picks your next task</li><li>Daily reports</li><li>Rain, Ocean or White noise while you focus</li><li>Reminders, backup and restore</li></ul>
             <a class="btn btn-lg" href="/download" data-cta-plan>Download free</a>
           </div>
           <div class="plan plan-pro">
             <h3>Pro</h3>
-            <p class="price">$9.99 <span>once</span></p>
-            <p>₹299 in India. No subscription.</p>
-            <ul><li>Everything in Free</li><li>Week and month reports</li><li>Flip clock and dot clocks</li><li>Clock fonts and themes</li><li>Focus sounds</li><li>Works on up to 3 devices, and never expires</li></ul>
+            <p class="price"><s data-early><span class="sr-only">Normal price </span><span data-price="full">$9.99</span></s> <b data-early><span class="sr-only">Early-bird price </span><span data-price="early">$4.99</span></b> <b class="price-after"><span data-price="full">$9.99</span></b> <small>once</small></p>
+            <p><strong data-early>For the first 50 buyers, then <span data-price="full">$9.99</span>. </strong>No subscription. Final price is shown at checkout.</p>
+            <ul><li>Everything in Free</li><li>Week and month reports</li><li>Flip clock and dot clocks</li><li>Clock fonts and themes</li><li>All 17 focus sounds, in any mix</li><li>Works on up to 3 devices, and never expires</li></ul>
             <p class="how-buy">Buy it inside the app: open <strong>Settings</strong> and press <strong>Buy Pro</strong>. For Windows 10 and 11.</p>
           </div>
         </div>
@@ -366,8 +366,8 @@
       <div class="wrap private">
         <h2 class="big">Questions</h2>
         <div class="qa">
-        <details><summary>Is it really free?</summary><p>Yes. The timer, planning, Top 3, reminders and daily reports are free, with no time limit and no account. Pro is an optional one-time payment for week and month reports, clock styles, themes and focus sounds.</p></details>
-        <details><summary>Is Pro a subscription?</summary><p>No. You pay $9.99 once (₹299 in India). Your licence key does not expire and works on up to 3 devices.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. The timer, planning, Top 3, reminders, daily reports and three focus sounds are free, with no time limit and no account. Pro is an optional one-time payment for week and month reports, clock styles, themes and all the focus sounds.</p></details>
+        <details><summary>Is Pro a subscription?</summary><p>No. You pay once: <span data-price="full">$9.99</span><span data-early>, or <span data-price="early">$4.99</span> for the first 50 buyers</span>. The final price is shown at checkout. Your licence key does not expire and works on up to 3 devices.</p></details>
         <details><summary>How do I get Pro?</summary><p>Download TimeBlocks first. In the app, open Settings and press Buy Pro. The payment opens in your browser and is handled by Dodo Payments. Then paste your licence key into the app.</p></details>
         <details><summary>Where does my data go?</summary><p>Nowhere. Your tasks and reports are stored on your own computer and never leave it. There is no cloud and nothing to sign into.</p></details>
         <details><summary>Does it work without the internet?</summary><p>Yes. You need the internet to download the app and to activate Pro. After that, everything works offline.</p></details>
@@ -407,6 +407,7 @@
 
   <script src="demo.js" defer></script>
   <script src="home.js" defer></script>
+  <script src="/price.js" defer></script>
   <script src="/platform.js" defer></script>
 </body>
 </html>

@@ -105,7 +105,7 @@
       master.gain.value = 0;
       master.connect(ctx.destination);
       layers = {};
-      ['pink', 'pulse', 'binaural'].forEach(function (name) {
+      ['pink', 'chord', 'binaural'].forEach(function (name) {
         layers[name] = ctx.createGain();
         layers[name].gain.value = 0;
         layers[name].connect(master);
@@ -129,12 +129,14 @@
       }
       var noise = function () { var s = ctx.createBufferSource(); s.buffer = buffer; s.loop = true; s.start(); return s; };
       noise().connect(layers.pink);
-      // Pulse: low noise that swells 16 times a second
-      var low = ctx.createBiquadFilter(), swell = ctx.createGain(), lfo = ctx.createOscillator(), depth = ctx.createGain();
-      low.type = 'lowpass'; low.frequency.value = 800;
-      swell.gain.value = 0.8; depth.gain.value = 0.4; lfo.frequency.value = 16;
-      lfo.connect(depth); depth.connect(swell.gain); lfo.start();
-      noise().connect(low); low.connect(swell); swell.connect(layers.pulse);
+      // Warm chord: four steady notes. Their loudness must not go up and down (owner's rule)
+      var warm = ctx.createGain();
+      warm.gain.value = 0.033;
+      warm.connect(layers.chord);
+      [250, 312.5, 375, 500].forEach(function (hz) {
+        var o = ctx.createOscillator();
+        o.frequency.value = hz; o.connect(warm); o.start();
+      });
       // Binaural: 192 Hz in the left ear, 208 Hz in the right
       var merge = ctx.createChannelMerger(2);
       [192, 208].forEach(function (hz, ear) {

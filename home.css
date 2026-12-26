@@ -125,7 +125,14 @@
 .plan h3 { font-size: 24px; }
 .plan p { color: var(--muted); font-size: 16px; line-height: 1.5; }
 .plan .price { color: inherit; font-size: clamp(52px, 6.4vw, 84px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; margin: 20px 0 12px; }
-.price span { font-size: 22px; letter-spacing: -0.01em; }
+.price b { font-weight: inherit; }
+.price s { font-size: 0.45em; font-weight: 500; letter-spacing: -0.02em; color: var(--muted); }
+.plan-pro .price s { color: var(--paper-muted); }
+.price small { font-size: 22px; letter-spacing: -0.01em; }
+.plan-pro strong { color: var(--ink); }
+/* price.js adds .no-early-bird when the first-50 offer is over */
+.price-after { display: none; }
+.no-early-bird .price-after { display: inline; }
 .plan ul { width: 100%; margin: 28px 0 32px; }
 .plan li { padding: 11px 0; border-top: 1px solid var(--hairline); font-size: 16px; }
 .plan .btn { margin-top: auto; }

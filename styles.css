@@ -1304,3 +1304,9 @@ html[data-windows] .proof-interest{display:none}
 .home .phone-line .send-note { margin: 10px auto 0; }
 /* A tapped button must not stay in its hover colours */
 @media (hover: none) { .phone-line .btn-primary:hover { background: var(--text); color: var(--ink); } }
+
+/* Read out by screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The first-50 offer (price.js) */
+.no-early-bird [data-early] { display: none; }
