@@ -1,16 +1,15 @@
-/* Top bar (announcement or Mac/Linux notice) and Mac/Linux interest nudges. Plain JS.
+/* Release badge, announcement bar, and the right download button for each computer. Plain JS.
    - Detects Mac or Linux desktops (not Android, iPhone, iPad or ChromeOS).
-   - Shows a dismissible top banner linking to the interest form (remembered in localStorage).
-   - Reveals the bottom nudge ([data-os-nudge]) and fades it in when scrolled into view.
+   - On a Mac, puts the Mac download first and points the header and plan buttons at it.
+   - On a phone, offers "Send to my computer" instead of a download (html[data-phone], styles.css).
+   - On Linux, shows the interest line ([data-linux]).
    - Tags every interest-form link ([data-interest="placement"]) with ?source=placement
-     and sends a Vercel Analytics event on click, so placements can be compared.
-   Windows visitors see none of this except the always-visible hero/FAQ links. */
+     and sends a Vercel Analytics event on click, so placements can be compared. */
 /* ================= ANNOUNCEMENT BAR: edit here =================
    One slim bar above the header on / and /ko. Set ANNOUNCEMENT to null to turn it off.
    - id:    change it whenever the message changes, so people who dismissed the old one see the new one
    - until: last day to show it (YYYY-MM-DD, visitor's local date). null = no end date
-   - href:  optional link; leave null for text only
-   Mac/Linux visitors see the "notify me" bar instead, so only one bar shows at a time. */
+   - href:  optional link; leave null for text only */
 var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). Template:
 // var ANNOUNCEMENT = {
 //   id: 'pro-early-bird',
@@ -26,9 +25,9 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
    Keep show: false until the version is live in the Microsoft Store, then flip it to true.
    At the next release: change version and href, and set show back to true. */
 var RELEASE_BADGE = {
-  show: true,                      // ON: 1.0.3 is live in the Store (2026-12-21)
-  version: '1.0.3',
-  href: '/changelog#v1-0-3'
+  show: true,                      // this page is published together with 1.0.4
+  version: '1.0.4',
+  href: '/changelog#v1-0-4'
 };
 /* =============================================================== */
 
@@ -63,6 +62,25 @@ var RELEASE_BADGE = {
     a.addEventListener('click', function () { track(placement); });
   }
 
+  // "Send to my computer": the phone's own share menu, or else the link is copied
+  function send(button) {
+    var url = 'https://timeblocks.in/' + (ko ? 'ko' : '');
+    var note = button.parentNode.querySelector('.send-note');
+    function say(text) { note.textContent = text; }
+    function copy() {
+      var typeIt = ko ? '컴퓨터에서 timeblocks.in/ko 를 열어 주세요.' : 'On your computer, open timeblocks.in';
+      if (!navigator.clipboard) { say(typeIt); return; }
+      navigator.clipboard.writeText(url).then(function () {
+        say(ko ? '링크를 복사했어요. 나에게 보내 주세요.' : 'Link copied. Paste it in a message to yourself.');
+      }, function () { say(typeIt); });
+    }
+    say('');
+    if (!navigator.share) { copy(); return; }
+    navigator.share({ title: 'TimeBlocks', url: url }).catch(function (e) {
+      if (e && e.name !== 'AbortError') copy(); // AbortError: the person closed the menu
+    });
+  }
+
   function init() {
     var RB = RELEASE_BADGE;
     var heroH1 = document.querySelector('.hero h1');
@@ -83,9 +101,24 @@ var RELEASE_BADGE = {
     }
     if (os) document.documentElement.setAttribute('data-os', os);
     if (windows) document.documentElement.setAttribute('data-windows', '');
-    var name = os === 'mac' ? 'Mac' : 'Linux';
+    if (mobile) {
+      document.documentElement.setAttribute('data-phone', '');
+      document.querySelectorAll('[data-send]').forEach(function (b) { b.addEventListener('click', function () { send(b); }); });
+    }
 
-    // Top bar: Mac/Linux notify bar wins; otherwise the announcement, if any
+    if (os === 'mac') {
+      document.querySelectorAll('[data-cta]').forEach(function (row) {
+        var mac = row.querySelector('[data-cta-mac]'), win = row.querySelector('[data-cta-win]');
+        if (!mac || !win) return;
+        mac.classList.add('btn-primary');
+        win.classList.remove('btn-primary');
+        row.insertBefore(mac, win);
+      });
+      document.querySelectorAll('[data-cta-header], [data-cta-plan]').forEach(function (a) { a.href = '/download/mac'; });
+    }
+    if (os === 'linux') document.querySelectorAll('[data-linux]').forEach(function (el) { el.hidden = false; });
+
+    // Top bar: the announcement, if any
     function bar(key, html, label) {
       var dismissed = false;
       try { dismissed = localStorage.getItem(key) === '1'; } catch (e) {}
@@ -106,19 +139,8 @@ var RELEASE_BADGE = {
     }
 
     var narrow = window.matchMedia('(max-width: 560px)').matches;
-    var shown = false;
-    if (os) {
-      var text = ko
-        ? (narrow ? '<span>' + name + '용은 준비 중이에요.</span>'
-                  : '<span>' + name + (os === 'mac' ? '을' : '를') + ' 쓰시나요? TimeBlocks는 지금은 윈도우 전용이에요. ' + name + '용이 나오면 이메일 한 통만 보내 드릴게요.</span>')
-        : (narrow ? '<span>On a ' + name + '? Windows-only for now.</span>'
-                  : '<span>On a ' + name + '? TimeBlocks is Windows-only for now. Get one email when the ' + name + ' version is ready.</span>');
-      shown = bar('tb-interest-banner-dismissed',
-        text + '<a class="top-bar-cta" data-interest="banner-top">' + (ko ? '알림 받기' : 'Notify me') + '</a>',
-        ko ? name + ' 알림' : name + ' notice');
-    }
     var A = ANNOUNCEMENT;
-    if (!shown && !os && A) {
+    if (A) {
       var today = new Date();
       var ymd = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
       var copy = ko ? A.ko : A.en;
@@ -129,23 +151,6 @@ var RELEASE_BADGE = {
             if (typeof window.va === 'function') window.va('event', { name: 'announcement_click', data: { id: A.id } });
           });
         }
-      }
-    }
-
-    // Bottom nudge (Mac/Linux only), fades in when it scrolls into view
-    var nudge = document.querySelector('[data-os-nudge]');
-    if (nudge && os) {
-      nudge.querySelectorAll('[data-os-name]').forEach(function (el) { el.textContent = name; });
-      nudge.hidden = false;
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) { nudge.classList.add('is-visible'); io.disconnect(); }
-          });
-        }, { threshold: 0.3 });
-        io.observe(nudge);
-      } else {
-        nudge.classList.add('is-visible');
       }
     }
 

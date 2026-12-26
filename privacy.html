@@ -21,9 +21,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <!-- Vercel Web Analytics (free, cookieless) -->
@@ -54,42 +52,56 @@
   <main class="legal">
     <p class="section-label">SoupApps</p>
     <h1>Privacy policy</h1>
-    <p class="legal-meta">TimeBlocks for Windows, and the website at timeblocks.in. Effective October 10, 2026.</p>
+    <p class="legal-meta">TimeBlocks for Windows and Mac, and the website at timeblocks.in. Effective December 23, 2026.</p>
 
     <h2>Summary</h2>
-    <p>TimeBlocks does not ask you to create an account. Your blocks, timer history, and remarks stay on your PC. SoupApps does not receive them. The app does not include advertising or analytics.</p>
+    <p>TimeBlocks does not ask you to create an account. Your tasks, timer history, reports and remarks stay on your computer. SoupApps does not receive them. If you buy TimeBlocks Pro, the payment and the licence key are handled by Dodo Payments. The app does not include advertising or analytics.</p>
 
     <h2>Who we are</h2>
     <p>TimeBlocks is published by SoupApps. Privacy questions go to <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a>.</p>
 
-    <h2>The Windows app</h2>
-    <h3>Stored on your PC</h3>
-    <p>The app saves this on the Windows user account that installed it:</p>
+    <h2>The app</h2>
+    <h3>Stored on your computer</h3>
+    <p>The app saves this on your computer, for the user account that runs it:</p>
     <ul>
       <li>Block names and the minutes you planned for each one</li>
       <li>Focus and break sessions, including how long they ran and when they were logged</li>
       <li>The remark you write about the day</li>
       <li>Reminder settings (on or off, time, and how often)</li>
-      <li>The focus and break lengths you last chose</li>
+      <li>Tags, your Top 3, and your answers about available time and energy</li>
+      <li>Your settings, such as focus and break lengths, sounds and clock style</li>
+      <li>Your licence key, if you activate Pro. It is never included in a backup file</li>
     </ul>
-    <p>That data is stored locally for TimeBlocks. It is not uploaded to SoupApps, and there is no cloud sync. Removing the app does not always remove this folder. You can delete <span class="mono">%LOCALAPPDATA%\TimeBlocks</span> yourself.</p>
+    <p>That data is stored locally for TimeBlocks. It is not uploaded to SoupApps, and there is no cloud sync. Removing the app does not always remove this folder. On Windows you can delete <span class="mono">%LOCALAPPDATA%\TimeBlocks</span> yourself. A backup is a file that you save where you choose, and it stays there until you delete it.</p>
 
-    <h3>What can leave the PC</h3>
+    <h3>What can leave your computer</h3>
     <ul>
-      <li><strong>Fonts.</strong> The app loads Inter and IBM Plex Mono from Google Fonts (<a href="https://fonts.googleapis.com">fonts.googleapis.com</a> and <a href="https://fonts.gstatic.com">fonts.gstatic.com</a>). Google receives the request, including your IP address, under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. SoupApps does not receive that request.</li>
+      <li><strong>Buying or activating Pro.</strong> Only if you choose to. See the next section.</li>
       <li><strong>Email you send us.</strong> If you write to soupapps.support@gmail.com, we receive the address you wrote from and whatever you put in the message. We use it only to reply.</li>
       <li><strong>Windows crash reports.</strong> TimeBlocks does not include its own crash reporter. If Windows Error Reporting is turned on, Windows may send a crash report to Microsoft under your Windows settings. That report goes to Microsoft, not to SoupApps.</li>
       <li><strong>Microsoft Store.</strong> If you install TimeBlocks from the Microsoft Store, Microsoft processes the download and your Store account under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. SoupApps does not receive your Microsoft account, your blocks, or your timer history. We may see aggregate install counts in Partner Center.</li>
     </ul>
-    <p>The app does not ask for your name, email, location, contacts, or payment details. It does not show ads.</p>
+    <p>The app itself does not ask for your name, email, location, contacts, or payment details. It does not show ads.</p>
+
+    <h2 id="pro">Buying and activating TimeBlocks Pro</h2>
+    <p><strong>Buying.</strong> Payments are handled by Dodo Payments, the merchant of record. Your name, email address, billing and payment details go to Dodo Payments under <a href="https://dodopayments.com/legal/privacy-policy">its privacy policy</a>. Your card details never reach us. As the seller we can see your order in Dodo Payments, for example your name, email address, country and what you bought. We use this for support, refunds and our legal records.</p>
+    <p><strong>Activating.</strong> When you press Activate or Deactivate in the app, it contacts Dodo Payments and sends only:</p>
+    <ul>
+      <li>your licence key</li>
+      <li>a number that Dodo Payments gives to this activation</li>
+      <li>a general device name, such as &ldquo;Windows PC&rdquo;</li>
+    </ul>
+    <p>It does not send your computer&rsquo;s name, your user name, your tasks or your reports. As with any internet connection, Dodo Payments also sees your IP address. Its answer contains the buyer&rsquo;s name and email address. The app does not use, show or store them.</p>
+    <p><strong>After that</strong> the app does not check your licence again. Pro works without the internet.</p>
+    <p><strong>TimeBlocks Free</strong> never contacts the licence server.</p>
 
     <h2>The website</h2>
     <p>The TimeBlocks website is a set of static pages. It has no account, no form, and no cookies set by SoupApps. It may serve a demo video as a static file from the same host.</p>
     <ul>
       <li>The site is hosted on Vercel. Serving the page can mean Vercel logs the usual request data, such as IP address and browser, under <a href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a>.</li>
   <li>We also use Vercel Web Analytics to count page views. It is cookieless and stores only anonymized data (page, referrer, country, device type). No personal information is collected by SoupApps.</li>
-      <li>The pages load the same Google Fonts as the app.</li>
-      <li>The Windows installer is downloaded from GitHub Releases. That download is covered by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</li>
+      <li>The pages load no fonts or scripts from other companies, apart from the Vercel page count above. The focus sounds you can try are made in your browser.</li>
+      <li>The Windows installer and the Mac download come from GitHub Releases. That download is covered by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</li>
       <li>The Microsoft Store buttons on this site go to <a href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS">apps.microsoft.com</a>. Microsoft handles that visit under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
     </ul>
 
@@ -105,7 +117,7 @@
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/">Home</a> &middot; <a href="/download">Download</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
   </footer>

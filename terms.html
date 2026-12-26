@@ -21,9 +21,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <!-- Vercel Web Analytics (free, cookieless) -->
@@ -57,8 +55,8 @@
     <p class="legal-meta">TimeBlocks for Windows. Last updated December 23, 2026.</p>
 
     <h2 id="pricing">Pricing</h2>
-    <p>TimeBlocks Free costs nothing. It includes the timer, the Day view, planning, Top 3, daily reports, reminders, and backup and restore.</p>
-    <p>TimeBlocks Pro is part of the app from version 1.0.4. It is one payment of $9.99, or ₹299 in India. There is no subscription. It adds week and month reports, clock styles, clock fonts, themes and focus sounds. The final price, with any tax, is shown at the checkout before you pay.</p>
+    <p>TimeBlocks Free costs nothing. It includes the timer, the Day view, planning, Top 3, daily reports, reminders, three focus sounds (Rain, Ocean and White noise, one at a time), and backup and restore.</p>
+    <p>TimeBlocks Pro is part of the app from version 1.0.4. It is one payment of <span data-price="full">$9.99</span>. There is no subscription. The first 50 buyers pay less, with a discount that ends when it is used up or expires. It adds week and month reports, clock styles, clock fonts, themes, and all the focus sounds in any mix. Prices differ by country. The final price, with any tax and discount, is shown at the checkout before you pay.</p>
     <p>Payments are processed by Dodo Payments, the merchant of record: it is the seller on your receipt and handles sales tax. Its <a href="https://dodopayments.com/legal/buyer-terms">Buyer Terms</a> also apply to the payment. We never see your card details.</p>
 
     <h2 id="terms">Terms of Service</h2>
@@ -81,10 +79,11 @@
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/">Home</a> &middot; <a href="/download">Download</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
   </footer>
 
+  <script src="/price.js" defer></script>
 </body>
 </html>

@@ -1292,3 +1292,21 @@ html[data-windows] .proof-interest{display:none}
   color: var(--secondary);
   font-size: var(--text-secondary);
 }
+
+/* ---------- on a phone: send yourself the link instead of a download (platform.js) ---------- */
+.phone-line { display: none; }
+[data-phone] .cta-row, [data-phone] .store-line { display: none; }
+[data-phone] .phone-line { display: block; }
+.phone-line p { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 36ch; margin-bottom: 16px; }
+.home .phone-line p { margin-left: auto; margin-right: auto; }
+.phone-line .btn { min-height: 48px; }
+.phone-line .send-note { margin: 10px 0 0; font-size: 14px; min-height: 21px; }
+.home .phone-line .send-note { margin: 10px auto 0; }
+/* A tapped button must not stay in its hover colours */
+@media (hover: none) { .phone-line .btn-primary:hover { background: var(--text); color: var(--ink); } }
+
+/* Read out by screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The first-50 offer (price.js) */
+.no-early-bird [data-early] { display: none; }

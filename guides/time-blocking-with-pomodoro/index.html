@@ -20,9 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/guides.css">
@@ -36,7 +34,7 @@
   "mainEntityOfPage": "https://timeblocks.in/guides/time-blocking-with-pomodoro",
   "image": "https://timeblocks.in/assets/og/og-guides.png",
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Organization",
     "name": "SoupApps",
@@ -102,7 +100,7 @@
   <main class="legal guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / Time blocking with Pomodoro</nav>
     <h1>Time blocking with the Pomodoro Technique: a simple daily method</h1>
-    <p class="byline">By the TimeBlocks team at SoupApps &middot; Published December 21, 2026 &middot; Updated December 21, 2026</p>
+    <p class="byline">By the TimeBlocks team at SoupApps &middot; Published December 21, 2026 &middot; Updated December 23, 2026</p>
     <figure class="guide-illo"><img src="/assets/illustrations/pomodoro-blocks.svg" alt="" width="640" height="400" decoding="async"></figure>
     <p class="lede-text">Time blocking decides <em>what</em> you work on and <em>when</em>. The Pomodoro Technique decides <em>how</em> you work inside that time: short focused rounds with breaks between them. Used together, you get a plan for the day and a rhythm for each part of it. This guide shows a simple way to combine them on a Windows PC.</p>
     <p><strong>A note on bias:</strong> TimeBlocks is our app. Everything here also works with a paper list and a kitchen timer, which is how the Pomodoro Technique started.</p>
@@ -151,7 +149,7 @@
     </div>
     <p>TimeBlocks has each of these as a one-click preset: 25 + 5, 30 + 5 and 60 + 10, plus 5 + 1, 10 + 2 and 15 + 3 for quick starts. When you start a task, it picks a preset close to the task's planned time, and the break starts on its own when a round ends.</p>
     <figure>
-      <img src="/assets/guides/focus-timer.webp" width="860" height="630" alt="TimeBlocks focus timer with a task selected and timer presets below" loading="lazy">
+      <img src="/assets/guides/presets.webp" width="1000" height="872" alt="TimeBlocks focus timer with a task selected and timer presets below" loading="lazy">
       <figcaption>The focus timer with its presets. Example task shown.</figcaption>
     </figure>
 
@@ -178,6 +176,10 @@
     </div>
     <p class="byline">An example day, not real user data.</p>
     <p>TimeBlocks writes the actual time as you focus, so this report is ready at night without any logging.</p>
+    <figure>
+      <img src="/assets/app/card-long.webp" width="900" height="579" alt="TimeBlocks report: a client call planned at 30 minutes usually takes about 36" loading="lazy">
+      <figcaption>How long things really take, from the month report (part of TimeBlocks Pro). Example data shown.</figcaption>
+    </figure>
 
     <h2 id="mistakes">Common mistakes</h2>
     <ul>
@@ -207,7 +209,7 @@
 
     <section class="guide-cta">
       <h2>Try TimeBlocks on your PC</h2>
-      <p>Plan the day in blocks, focus on one at a time, and see planned vs actual hours. For Windows 10 and 11. No account.</p>
+      <p>Plan the day in blocks, focus on one at a time, and see planned vs actual hours. Free, with no account.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="/download">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/></svg>
@@ -218,15 +220,22 @@
           Get it from Microsoft Store
         </a>
       </div>
+      <div class="phone-line">
+        <p>TimeBlocks runs on your computer. Send yourself the link and open it there.</p>
+        <button type="button" class="btn btn-primary btn-lg" data-send>Send to my computer</button>
+        <p class="send-note" role="status"></p>
+      </div>
+      <p class="guide-mac">On a Mac? <a href="/download/mac">Try the Mac beta</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/">Home</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/download">Download</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
   </footer>
 
+  <script src="/platform.js" defer></script>
 </body>
 </html>

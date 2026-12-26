@@ -20,9 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/guides.css">
@@ -36,7 +34,7 @@
   "mainEntityOfPage": "https://timeblocks.in/guides/install-timeblocks-windows",
   "image": "https://timeblocks.in/assets/og/og-guides.png",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Organization",
     "name": "SoupApps",
@@ -102,13 +100,13 @@
   <main class="legal guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / Install TimeBlocks</nav>
     <h1>How to install TimeBlocks on Windows 10 and 11</h1>
-    <p class="byline">By the TimeBlocks team at SoupApps &middot; Published December 19, 2026 &middot; Updated December 19, 2026</p>
+    <p class="byline">By the TimeBlocks team at SoupApps &middot; Published December 19, 2026 &middot; Updated December 23, 2026</p>
     <figure class="guide-illo"><img src="/assets/illustrations/install.svg" alt="" width="640" height="400" decoding="async"></figure>
     <p class="lede-text">TimeBlocks runs on Windows 10 and 11 PCs, and installing it takes about a minute. There are two ways to get it: from the Microsoft Store or with the installer from this website. This guide covers both, what the Windows warning means, how updates work, and how to uninstall it.</p>
 
     <div class="quick-take">
       <p class="section-label">Quick take</p>
-      <p>For most people the Microsoft Store is the easiest choice: it updates by itself and shows no warning. The website installer works too. It installs for your Windows user only and needs no admin rights. Windows may say it protected your PC, because the installer isn't code-signed yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Pick one of the two and stick with it, because each one keeps its own tasks.</p>
+      <p>For most people the Microsoft Store is the easiest choice: it updates by itself and shows no warning. The website installer works too. It installs for your Windows user only and needs no admin rights. Windows may say it protected your PC, because the installer isn't code-signed yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. Pick one of the two, because each one keeps its own tasks.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
@@ -129,9 +127,9 @@
     <ul>
       <li>A PC running Windows 10 or Windows 11, 64-bit.</li>
       <li>No account. TimeBlocks doesn't ask you to sign up or sign in.</li>
-      <li>An internet connection only for the download. After that, TimeBlocks works offline.</li>
+      <li>An internet connection only for the download. After that, TimeBlocks works offline. Only buying or activating Pro needs it again.</li>
     </ul>
-    <p>TimeBlocks isn't available for Mac or Linux yet. If that's what you use, you can <a href="https://tally.so/r/kblAOZ?source=guide-install" target="_blank" rel="noopener">get one email when your version is ready</a>.</p>
+    <p>On a Mac? There is a <a href="/download/mac">Mac beta</a>. TimeBlocks isn't available for Linux.</p>
 
     <h2 id="store">Option 1: Microsoft Store</h2>
     <ol>
@@ -160,6 +158,7 @@
     <ul>
       <li>Recent versions open with a short four-step walkthrough of the main screens.</li>
       <li>With no tasks for today, TimeBlocks opens in the Day view so you can add some. Type a task, set hours and minutes, and click Add.</li>
+      <li>The gear, or Ctrl and comma, opens <strong>Settings</strong>. There you can set reminders, start TimeBlocks when you sign in, and back up your data.</li>
       <li><strong>Hide</strong> sends TimeBlocks to the system tray, the icons near the clock. Click the tray icon to show it again, or right-click it for Show, Hide and Quit.</li>
     </ul>
     <p>For a first plan, the <a href="/guides/study-timer-windows-11">study timer guide</a> walks through a full day, step by step.</p>
@@ -182,13 +181,13 @@
     <h3>Store or website installer: which should I pick?</h3>
     <p>The Store, unless you have a reason not to. It updates by itself and shows no warning. The website installer suits PCs where the Store isn't available or is turned off.</p>
     <h3>Can I switch from the installer to the Store version later?</h3>
-    <p>Yes, but your tasks won't move with you. The two versions keep their data in different places on your PC. Choose one and stay with it if you want to keep your history.</p>
+    <p>Yes, from version 1.0.4. The two versions keep their data in different places, so your tasks don't move by themselves. In the old version, open Settings and save a backup. Then restore that file in the new version. If you have Pro, deactivate it in the old version first, then activate it in the new one.</p>
     <h3>Do I need admin rights?</h3>
     <p>No. The website installer installs for your Windows user only, and the Store handles installs for you.</p>
     <h3>Is TimeBlocks free?</h3>
-    <p>Yes. TimeBlocks is free to download and use, with no account.</p>
+    <p>Yes. The timer, planning, Top 3, reminders, daily reports and three focus sounds are free, with no account. TimeBlocks Pro is an optional one-time payment of <span data-price="full">$9.99</span><span data-early>, or <span data-price="early">$4.99</span> for the first 50 buyers,</span> for week and month reports, clock styles, themes and all the focus sounds. The final price is shown at checkout.</p>
     <h3>Does it work on Mac or Linux?</h3>
-    <p>Not yet. TimeBlocks runs on Windows 10 and 11 only for now. You can <a href="https://tally.so/r/kblAOZ?source=guide-install-faq" target="_blank" rel="noopener">get one email when your version is ready</a>.</p>
+    <p>There is a <a href="/download/mac">beta for Mac</a>, for Macs with an Apple chip and macOS 14 or later. There is no Linux version.</p>
 
     <section class="related">
       <h2>Keep reading</h2>
@@ -201,7 +200,7 @@
 
     <section class="guide-cta">
       <h2>Try TimeBlocks on your PC</h2>
-      <p>Plan the day in blocks, focus on one at a time, and see planned vs actual hours. For Windows 10 and 11. No account.</p>
+      <p>Plan the day in blocks, focus on one at a time, and see planned vs actual hours. Free, with no account.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="/download">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/></svg>
@@ -212,15 +211,23 @@
           Get it from Microsoft Store
         </a>
       </div>
+      <div class="phone-line">
+        <p>TimeBlocks runs on your computer. Send yourself the link and open it there.</p>
+        <button type="button" class="btn btn-primary btn-lg" data-send>Send to my computer</button>
+        <p class="send-note" role="status"></p>
+      </div>
+      <p class="guide-mac">On a Mac? <a href="/download/mac">Try the Mac beta</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/">Home</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/download">Download</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
   </footer>
 
+  <script src="/price.js" defer></script>
+  <script src="/platform.js" defer></script>
 </body>
 </html>

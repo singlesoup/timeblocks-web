@@ -14,7 +14,7 @@
 
 A small always-on-top Windows widget that turns your day into planned blocks of time. Plan in the morning or a day before, run a focus timer on one block at a time, and see whether the day matched the plan.
 
-**<a href="https://timeblocks-web.vercel.app/">Website</a>** | **<a href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=github-readme">Microsoft Store</a>** | **<a href="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe">Download TimeBlocks-Setup.exe</a>**
+**<a href="https://timeblocks.in/">Website</a>** | **<a href="https://apps.microsoft.com/detail/9PFRD4P2ZHWS?cid=github-readme">Microsoft Store</a>** | **<a href="https://github.com/singlesoup/timeblocks-web/releases/latest/download/TimeBlocks-Setup.exe">Download TimeBlocks-Setup.exe</a>**
 
 Windows 10 &amp; 11 · Free · No account · Data stays on your PC
 
@@ -41,7 +41,7 @@ Windows 10 &amp; 11 · Free · No account · Data stays on your PC
 - **Session log** and remarks capture how each day went, not just what you did
 - **No account, no cloud, no tracking** — your data never leaves your PC
 
-Free forever. No account, no cloud, no tracking. Everything stays on your PC. Windows 10 & 11.
+Free to use, with an optional one-time Pro upgrade ($9.99) for week and month reports, clock styles, themes and all the focus sounds. No account, no cloud, no tracking. Your tasks stay on your computer. Windows 10 & 11, and a [Mac beta](https://timeblocks.in/download/mac).
 
 ## How it works
 

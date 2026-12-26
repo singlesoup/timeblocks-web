@@ -165,3 +165,7 @@
 
 /* Space between a bullet list and the paragraph after it */
 .guide ul + p { margin-top: var(--s16) !important; }
+
+.guide-mac { margin-top: var(--s12); color: var(--secondary); }
+[data-phone] .guide-mac { display: none; }
+.guide-cta .phone-line { margin-top: var(--s16); }

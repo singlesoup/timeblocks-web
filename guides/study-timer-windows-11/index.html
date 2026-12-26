@@ -20,9 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/guides.css">
@@ -36,7 +34,7 @@
   "mainEntityOfPage": "https://timeblocks.in/guides/study-timer-windows-11",
   "image": "https://timeblocks.in/assets/og/og-guides.png",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Organization",
     "name": "SoupApps",
@@ -102,7 +100,7 @@
   <main class="legal guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / Study timer for Windows 11</nav>
     <h1>Study timer for Windows 11: plan and time a study day</h1>
-    <p class="byline">By the TimeBlocks team at SoupApps &middot; Published December 19, 2026 &middot; Updated December 19, 2026</p>
+    <p class="byline">By the TimeBlocks team at SoupApps &middot; Published December 19, 2026 &middot; Updated December 23, 2026</p>
     <figure class="guide-illo"><img src="/assets/illustrations/study-timer.svg" alt="" width="640" height="400" decoding="async"></figure>
     <p class="lede-text">A study timer is only half the job. The other half is deciding what to study, for how long, and checking at night whether it happened. This guide shows one way to do all three on a Windows PC, using TimeBlocks as the example.</p>
     <p><strong>A note on bias:</strong> TimeBlocks is our app. The method works with any timer and a notebook. If you only need a countdown, the Focus timer built into Windows 11 is enough.</p>
@@ -125,16 +123,16 @@
     </nav>
 
     <h2 id="plan">Step 1: Plan tomorrow tonight</h2>
-    <p>Write each study task with a time next to it: “Read chapter 4, 45 min”, “Practice paper section B, 1 h”. Small, named tasks are easier to start than “study physics”. In TimeBlocks, type a task, set hours and minutes, and click Add. Tasks you used in the last two weeks appear as suggestions, so repeat subjects take a second to add.</p>
+    <p>Write each study task with a time next to it: “Read chapter 4, 45 min”, “Practice paper section B, 1 h”. Small, named tasks are easier to start than “study physics”. In TimeBlocks, type a task, set hours and minutes, and click Add. Tasks you used in the last two weeks appear as suggestions, so repeat subjects take a second to add. You can also give each task a tag, such as Maths or Physics, to see later how much time each subject got.</p>
     <figure>
-      <img src="/assets/guides/add-task.webp" width="760" height="960" alt="TimeBlocks plan view: adding a task with hours and minutes, with recent tasks suggested below" loading="lazy">
+      <img src="/assets/guides/add-task.webp" width="1000" height="1410" alt="TimeBlocks day view: adding a task with hours and minutes, with recent tasks suggested below" loading="lazy">
       <figcaption>Adding tasks with a planned time. Example tasks shown.</figcaption>
     </figure>
 
     <h2 id="top3">Step 2: Pick your Top 3</h2>
     <p>Most study days have more tasks than hours. Choose the three that would make the day a success if nothing else got done, and do them first. TimeBlocks keeps your Top 3 for today at the top, each with a progress bar that fills as you focus.</p>
     <figure>
-      <img src="/assets/guides/top3.webp" width="610" height="980" alt="TimeBlocks day view with a Top 3 for today list and a suggested next task" loading="lazy">
+      <img src="/assets/guides/top3.webp" width="1000" height="1640" alt="TimeBlocks day view with a Top 3 for today list and a suggested next task" loading="lazy">
       <figcaption>Top 3 for today, with a suggested next task below. Example tasks shown.</figcaption>
     </figure>
 
@@ -162,6 +160,11 @@
 
     <h2 id="review">Step 5: Check planned vs actual</h2>
     <p>At night, look at what you planned against what you did. If “Read chapter 4” was planned at 45 minutes and took 70, plan 70 next time. Over a week your estimates get closer, and your plans get more realistic. TimeBlocks writes the actual time as you focus, so the daily report is ready with no logging.</p>
+    <figure>
+      <img src="/assets/app/planned-vs-done.webp" width="1000" height="767" alt="TimeBlocks daily report: four tasks with planned and done time side by side" loading="lazy">
+      <figcaption>Planned and done time in the daily report. Example tasks shown.</figcaption>
+    </figure>
+    <p>After a few weeks, look for patterns. A subject that always takes longer than planned needs bigger blocks. You can write this down yourself. In TimeBlocks, the week and month reports show it for you; they are part of the paid Pro version.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Task</th><th>Planned</th><th>Actual</th><th>Difference</th></tr></thead>
@@ -182,7 +185,7 @@
     <h3>Does TimeBlocks need the internet or an account?</h3>
     <p>No. TimeBlocks runs on Windows 10 and 11 and stores everything on your PC.</p>
     <h3>Is TimeBlocks free for students?</h3>
-    <p>TimeBlocks is free to download and use, with no account.</p>
+    <p>Yes. The timer, planning, Top 3, reminders, daily reports and three focus sounds are free, with no account. TimeBlocks Pro is an optional one-time payment of <span data-price="full">$9.99</span><span data-early>, or <span data-price="early">$4.99</span> for the first 50 buyers,</span> for week and month reports, clock styles, themes and all the focus sounds. The final price is shown at checkout.</p>
 
     <section class="related">
       <h2>Keep reading</h2>
@@ -194,7 +197,7 @@
 
     <section class="guide-cta">
       <h2>Try TimeBlocks on your PC</h2>
-      <p>Plan the day in blocks, focus on one at a time, and see planned vs actual hours. For Windows 10 and 11. No account.</p>
+      <p>Plan the day in blocks, focus on one at a time, and see planned vs actual hours. Free, with no account.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="/download">
           <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h6.5v6.5H0zM7.5 0H14v6.5H7.5zM0 7.5h6.5V14H0zM7.5 7.5H14V14H7.5z"/></svg>
@@ -205,15 +208,23 @@
           Get it from Microsoft Store
         </a>
       </div>
+      <div class="phone-line">
+        <p>TimeBlocks runs on your computer. Send yourself the link and open it there.</p>
+        <button type="button" class="btn btn-primary btn-lg" data-send>Send to my computer</button>
+        <p class="send-note" role="status"></p>
+      </div>
+      <p class="guide-mac">On a Mac? <a href="/download/mac">Try the Mac beta</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/">Home</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/download">Download</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
   </footer>
 
+  <script src="/price.js" defer></script>
+  <script src="/platform.js" defer></script>
 </body>
 </html>
