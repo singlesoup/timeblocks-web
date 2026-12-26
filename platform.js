@@ -1,7 +1,7 @@
 /* Release badge, announcement bar, and the right download button for each computer. Plain JS.
    - Detects Mac or Linux desktops (not Android, iPhone, iPad or ChromeOS).
-   - On a Mac, puts the Mac download first and points the header and plan buttons at it.
-   - On a phone, offers "Send to my computer" instead of a download (html[data-phone], styles.css).
+   - Shows one main download for the visitor's system: Windows, Mac, or the list of all downloads.
+   - On a phone, offers "Send to my laptop" instead of a download (html[data-phone], styles.css).
    - On Linux, shows the interest line ([data-linux]).
    - Tags every interest-form link ([data-interest="placement"]) with ?source=placement
      and sends a Vercel Analytics event on click, so placements can be compared. */
@@ -67,7 +67,7 @@ var RELEASE_BADGE = {
     a.addEventListener('click', function () { track(placement); });
   }
 
-  // "Send to my computer": the phone's own share menu, or else the link is copied
+  // "Send to my laptop": the phone's own share menu, or else the link is copied
   function send(button) {
     var url = 'https://timeblocks.in/' + (ko ? 'ko' : '');
     var note = button.parentNode.querySelector('.send-note');
@@ -95,15 +95,11 @@ var RELEASE_BADGE = {
       document.querySelectorAll('[data-send]').forEach(function (b) { b.addEventListener('click', function () { send(b); }); });
     }
 
-    if (os === 'mac') {
-      document.querySelectorAll('[data-cta]').forEach(function (row) {
-        var mac = row.querySelector('[data-cta-mac]'), win = row.querySelector('[data-cta-win]');
-        if (!mac || !win) return;
-        mac.classList.add('btn-primary');
-        win.classList.remove('btn-primary');
-        row.insertBefore(mac, win);
-      });
-      document.querySelectorAll('[data-cta-header], [data-cta-plan]').forEach(function (a) { a.href = '/download/mac'; });
+    // One main download for this visitor's system (styles.css). Windows is what the HTML shows by default
+    if (!mobile && !windows) {
+      document.documentElement.setAttribute('data-download', os === 'mac' ? 'mac' : 'other');
+      document.querySelectorAll('[data-cta-header], [data-cta-plan]').forEach(function (a) { a.href = os === 'mac' ? '/download/mac' : '#download'; });
+      if (os !== 'mac') document.querySelectorAll('.other-downloads summary').forEach(function (el) { el.textContent = ko ? '모든 다운로드 보기' : 'See all downloads'; });
     }
     if (os === 'linux') document.querySelectorAll('[data-linux]').forEach(function (el) { el.hidden = false; });
 

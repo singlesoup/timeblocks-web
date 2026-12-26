@@ -23,9 +23,6 @@
 .home .lede { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; max-width: 40ch; margin: 0 auto 32px; text-wrap: balance; }
 .home .cta-row { justify-content: center; margin-bottom: 16px; }
 .home .btn-lg { padding: 15px 22px; font-size: 16px; }
-.store-line { color: var(--muted); font-size: 14px; }
-.store-line a { color: var(--text); text-underline-offset: 3px; white-space: nowrap; }
-.store-line svg { display: inline-block; vertical-align: -2px; }
 .facts { display: flex; justify-content: center; gap: 24px; margin-top: 20px !important; color: var(--muted); font-size: 14px; }
 .home .hero .demo { margin: 56px auto 0; }
 .release-badge-row { margin-bottom: 24px; }

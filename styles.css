@@ -1297,7 +1297,7 @@ html[data-windows] .proof-interest{display:none}
 
 /* ---------- on a phone: send yourself the link instead of a download (platform.js) ---------- */
 .phone-line { display: none; }
-[data-phone] .cta-row, [data-phone] .store-line { display: none; }
+[data-phone] .cta-row, [data-phone] .other-downloads, [data-phone] [data-cta-plan] { display: none; }
 [data-phone] .phone-line { display: block; }
 .phone-line p { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 36ch; margin-bottom: 16px; }
 .home .phone-line p { margin-left: auto; margin-right: auto; }
@@ -1312,3 +1312,18 @@ html[data-windows] .proof-interest{display:none}
 
 /* The first-50 offer (price.js) */
 .no-early-bird [data-early] { display: none; }
+
+/* One main download button per system (platform.js sets data-download on Mac and on others) */
+[data-cta-mac],
+[data-download] [data-cta-win] { display: none; }
+[data-download="mac"] [data-cta-mac] { display: inline-flex; }
+[data-download="other"] [data-cta] { display: none; }
+.other-downloads { color: var(--muted); font-size: 14px; }
+.other-downloads summary { display: inline-block; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.other-downloads summary::-webkit-details-marker { display: none; }
+.other-downloads summary:hover { color: var(--text); }
+.other-downloads summary:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
+.other-downloads p { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding: 4px 0; }
+.other-downloads a { color: var(--text); text-underline-offset: 3px; }
+/* Linux and others have no download of their own, so the list is the main button */
+[data-download="other"] .other-downloads summary { padding: var(--s12) var(--s16); border: 1px solid var(--text); background: var(--text); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
