@@ -2,7 +2,9 @@
    TimeBlocks only runs on Windows PCs, so on a phone every Download button
    (a.btn-primary[href="/download"]) becomes a button that opens the phone's share sheet
    with the download link. If the browser can't share (such as Instagram's in-app browser
-   on Android), it copies the link instead. Computers keep the normal Download buttons.
+   on Android), it copies the link instead. It is the only button there: the Microsoft Store button
+   becomes a line of text, and the Mac/Linux line moves from the hero to the end of the page.
+   Computers keep the normal buttons.
    Sets html[data-phone], which /download uses to not start the .exe on a phone. */
 (function () {
   'use strict';
@@ -21,13 +23,13 @@
   var ko = (root.lang || '').indexOf('ko') === 0;
   var T = ko ? {
     label: '내 노트북으로 보내기',
-    note: 'TimeBlocks는 윈도우 PC에서 실행돼요',
+    note: 'Microsoft Store에서 무료, 윈도우 10·11용',
     share: '노트북에서 이 링크를 열면 TimeBlocks를 다운로드할 수 있어요.',
     copied: '링크를 복사했어요',
     manual: '노트북에서 timeblocks.in 열기'
   } : {
     label: 'Send to my laptop',
-    note: 'TimeBlocks runs on Windows PCs',
+    note: 'Free on the Microsoft Store for Windows 10 and 11',
     share: 'Open this on your laptop to download TimeBlocks for Windows.',
     copied: 'Link copied',
     manual: 'Open timeblocks.in on your laptop'
@@ -101,6 +103,10 @@
       note.textContent = T.note;
       button.after(note);
     });
+    document.querySelectorAll('.cta-row a[href*="apps.microsoft.com"]').forEach(function (link) { link.remove(); });
+    var interest = document.querySelector('.hero .proof-interest');
+    var end = document.getElementById('download');
+    if (interest && end) end.appendChild(interest);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

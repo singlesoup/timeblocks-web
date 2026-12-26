@@ -1304,3 +1304,8 @@ html[data-windows] .proof-interest{display:none}
 html[data-phone] .dl-phone { display: block; }
 html[data-phone] .dl-computer { display: none; }
 .dl-phone .cta-row { justify-content: center; margin-top: var(--s16); }
+.download .proof-interest { padding-top: 0; margin-bottom: 0; }
+/* A tapped button must not stay in its hover colours */
+@media (hover: none) {
+  html[data-phone] .btn-primary:hover { background: var(--text); color: var(--ink); }
+}
