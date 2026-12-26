@@ -9,15 +9,20 @@
    One slim bar above the header on / and /ko. Set ANNOUNCEMENT to null to turn it off.
    - id:    change it whenever the message changes, so people who dismissed the old one see the new one
    - until: last day to show it (YYYY-MM-DD, visitor's local date). null = no end date
-   - href:  optional link; leave null for text only */
-var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). Template:
-// var ANNOUNCEMENT = {
-//   id: 'pro-early-bird',
-//   until: '2027-02-28',
-//   href: '/pro',
-//   en: { text: 'TimeBlocks Pro is here. Early-bird price for the first 50 buyers.', short: 'Pro early-bird price is live.', link: 'See Pro' },
-//   ko: { text: 'TimeBlocks Pro 출시. 처음 50명은 얼리버드 가격이에요.', short: 'Pro 얼리버드 가격 진행 중.', link: 'Pro 보기' }
-// };
+   - href:  optional link; leave null for text only
+   - notOn: computers that don't see it. Pro is not sold on Mac or Linux yet
+   - earlyBird: true ties it to the first-50 offer. {early} and {full} become the visitor's prices, and the
+     bar goes away when price.js ends the offer. price.js can also add "12 of 50 left"
+   Only one banner shows at a time: while the bar shows, the release badge below does not. */
+var ANNOUNCEMENT = {
+  id: 'pro-early-bird',
+  until: null,
+  href: '#pro',
+  notOn: ['mac', 'linux'],
+  earlyBird: true,
+  en: { text: 'Early bird: {early} instead of {full} for the first 50 buyers.', left: '{left} of 50 left.', link: 'See Pro' },
+  ko: { text: '얼리버드: 선착순 50명은 {full} 대신 {early}.', left: '50개 중 {left}개 남았어요.', link: 'Pro 보기' }
+};
 /* =============================================================== */
 
 /* ================= RELEASE BADGE: edit here =================
@@ -82,23 +87,7 @@ var RELEASE_BADGE = {
   }
 
   function init() {
-    var RB = RELEASE_BADGE;
     var heroH1 = document.querySelector('.hero h1');
-    if (RB && RB.show && heroH1) {
-      var badge = document.createElement('a');
-      badge.className = 'release-badge';
-      badge.href = RB.href;
-      badge.innerHTML = '<span class="release-badge-dot" aria-hidden="true"></span>' +
-        (ko ? RB.version + ' 새 기능 보기' : 'New in ' + RB.version) + ' <span aria-hidden="true">&rarr;</span>';
-      var chip = document.querySelector('.hero .chip');
-      if (chip) chip.parentNode.insertBefore(badge, chip);
-      else {
-        var wrap = document.createElement('div');
-        wrap.className = 'release-badge-row';
-        wrap.appendChild(badge);
-        heroH1.parentNode.insertBefore(wrap, heroH1);
-      }
-    }
     if (os) document.documentElement.setAttribute('data-os', os);
     if (windows) document.documentElement.setAttribute('data-windows', '');
     if (mobile) {
@@ -139,18 +128,43 @@ var RELEASE_BADGE = {
     }
 
     var narrow = window.matchMedia('(max-width: 560px)').matches;
+    var shown = false;
     var A = ANNOUNCEMENT;
-    if (A) {
+    var offer = window.TB_OFFER; // price.js
+    if (A && heroH1 && (A.notOn || []).indexOf(os) < 0 && (!A.earlyBird || (offer && offer.on))) {
       var today = new Date();
       var ymd = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
       var copy = ko ? A.ko : A.en;
       if (copy && (!A.until || ymd <= A.until)) {
-        var link = A.href ? '<a class="top-bar-cta" href="' + A.href + '" target="_blank" rel="noopener">' + copy.link + '</a>' : '';
-        if (bar('tb-bar-dismissed-' + A.id, '<span>' + (narrow && copy.short ? copy.short : copy.text) + '</span>' + link, ko ? '공지' : 'Announcement') && A.href) {
+        var text = narrow && copy.short ? copy.short : copy.text;
+        if (A.earlyBird) {
+          if (offer.left !== null) text += ' ' + copy.left.replace('{left}', offer.left);
+          text = text.replace('{early}', offer.early).replace('{full}', offer.full);
+        }
+        var link = A.href ? '<a class="top-bar-cta" href="' + A.href + '"' + (/^https?:/.test(A.href) ? ' target="_blank" rel="noopener"' : '') + '>' + copy.link + '</a>' : '';
+        shown = bar('tb-bar-dismissed-' + A.id, '<span>' + text + '</span>' + link, ko ? '공지' : 'Announcement');
+        if (shown && A.href) {
           document.querySelector('.top-bar .top-bar-cta').addEventListener('click', function () {
             if (typeof window.va === 'function') window.va('event', { name: 'announcement_click', data: { id: A.id } });
           });
         }
+      }
+    }
+
+    var RB = RELEASE_BADGE;
+    if (!shown && RB && RB.show && heroH1) {
+      var badge = document.createElement('a');
+      badge.className = 'release-badge';
+      badge.href = RB.href;
+      badge.innerHTML = '<span class="release-badge-dot" aria-hidden="true"></span>' +
+        (ko ? RB.version + ' 새 기능 보기' : 'New in ' + RB.version) + ' <span aria-hidden="true">&rarr;</span>';
+      var chip = document.querySelector('.hero .chip');
+      if (chip) chip.parentNode.insertBefore(badge, chip);
+      else {
+        var wrap = document.createElement('div');
+        wrap.className = 'release-badge-row';
+        wrap.appendChild(badge);
+        heroH1.parentNode.insertBefore(wrap, heroH1);
       }
     }
 
