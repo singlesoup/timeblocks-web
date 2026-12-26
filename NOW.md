@@ -13,6 +13,7 @@ This replaces the older home page rules below (sections, hero chip, Windows-only
 - [ ] App PR 34 (17 focus sounds, three of them free) is in 1.0.4. If not, change the sound lines in Free and Pro, the questions, the guides and the terms
 - [ ] `EARLY50` and `INDIA50` both work at checkout. When one is used up or expires, turn it off at the top of `price.js`
 - [ ] If Pro is not on sale at launch, set `ANNOUNCEMENT` to `null` in `platform.js` so the early-bird bar does not show
+- [ ] The owner's Mac test passed. If not, set `MAC_READY` to `false` in `platform.js` and change the fixed texts it can't reach: page titles and descriptions, the JSON-LD and the Mac question on `/` and `/ko`, `guides/install-timeblocks-windows`, "Runs on" in `guides/offline-pomodoro-apps-windows`, the last line of `/download`, `README.md`, the footers, and `/download/mac` with its line in `sitemap.xml`
 - [ ] The owner has decided about Pro on the Mac beta. The page says Pro is for Windows 10 and 11
 - [ ] A qualified person has read `/privacy` and `/terms`; set the "Effective" date in `privacy.html` to the day of merging
 

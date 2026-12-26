@@ -36,6 +36,13 @@ var RELEASE_BADGE = {
 };
 /* =============================================================== */
 
+/* ================= MAC DOWNLOAD: edit here =================
+   true:  the Mac beta can be downloaded.
+   false: every link to /download/mac says "coming soon" and opens the interest form instead.
+   The fixed texts that also mention the Mac beta are listed in NOW.md. */
+var MAC_READY = true;
+/* =============================================================== */
+
 (function () {
   'use strict';
 
@@ -98,10 +105,23 @@ var RELEASE_BADGE = {
     // One main download for this visitor's system (styles.css). Windows is what the HTML shows by default
     if (!mobile && !windows) {
       document.documentElement.setAttribute('data-download', os === 'mac' ? 'mac' : 'other');
-      document.querySelectorAll('[data-cta-header], [data-cta-plan]').forEach(function (a) { a.href = os === 'mac' ? '/download/mac' : '#download'; });
+      document.querySelectorAll('[data-cta-header], [data-cta-plan]').forEach(function (a) { a.href = os === 'mac' && MAC_READY ? '/download/mac' : '#download'; });
       if (os !== 'mac') document.querySelectorAll('.other-downloads summary').forEach(function (el) { el.textContent = ko ? '모든 다운로드 보기' : 'See all downloads'; });
     }
     if (os === 'linux') document.querySelectorAll('[data-linux]').forEach(function (el) { el.hidden = false; });
+
+    if (!MAC_READY) {
+      document.querySelectorAll('a[href="/download/mac"]').forEach(function (a) {
+        a.setAttribute('data-interest', 'mac-soon');
+        if (a.hasAttribute('data-cta-mac')) {
+          a.innerHTML = ko ? 'Mac용 출시 알림 받기 <span class="tag">준비 중</span>' : 'Email me when Mac is ready <span class="tag">Coming soon</span>';
+        } else if (a.closest('.other-downloads')) {
+          a.textContent = ko ? 'Mac (준비 중)' : 'Mac (coming soon)';
+        } else {
+          a.textContent = 'Mac version (coming soon)';
+        }
+      });
+    }
 
     // Top bar: the announcement, if any
     function bar(key, html, label) {
