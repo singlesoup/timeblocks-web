@@ -1198,6 +1198,8 @@ main {
   text-align: center;
 }
 
+.top-bar s { color: var(--ink-muted); }
+
 .top-bar-cta {
   color: var(--ink);
   font-weight: 600;

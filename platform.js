@@ -11,8 +11,8 @@
    - until: last day to show it (YYYY-MM-DD, visitor's local date). null = no end date
    - href:  optional link; leave null for text only
    - notOn: computers that don't see it. Pro is not sold on Mac or Linux yet
-   - earlyBird: true ties it to the first-50 offer. {early} and {full} become the visitor's prices, and the
-     bar goes away when price.js ends the offer. price.js can also add "12 of 50 left"
+   - earlyBird: true ties it to the first-50 offer. {early} and {full} become the visitor's prices, with
+     the full one crossed out, and the bar goes away when price.js ends the offer. price.js can also add "12 of 50 left"
    Only one banner shows at a time: while the bar shows, the release badge below does not. */
 var ANNOUNCEMENT = {
   id: 'pro-early-bird',
@@ -20,8 +20,8 @@ var ANNOUNCEMENT = {
   href: '#pro',
   notOn: ['mac', 'linux'],
   earlyBird: true,
-  en: { text: 'Early bird: {early} instead of {full} for the first 50 buyers.', left: '{left} of 50 left.', link: 'See Pro' },
-  ko: { text: '얼리버드: 선착순 50명은 {full} 대신 {early}.', left: '50개 중 {left}개 남았어요.', link: 'Pro 보기' }
+  en: { text: 'Early bird: {early} {full} for the first 50 buyers.', left: '{left} of 50 left.', link: 'See Pro' },
+  ko: { text: '얼리버드: 선착순 50명 {early} {full}', left: '50개 중 {left}개 남았어요.', link: 'Pro 보기' }
 };
 /* =============================================================== */
 
@@ -139,7 +139,8 @@ var RELEASE_BADGE = {
         var text = narrow && copy.short ? copy.short : copy.text;
         if (A.earlyBird) {
           if (offer.left !== null) text += ' ' + copy.left.replace('{left}', offer.left);
-          text = text.replace('{early}', offer.early).replace('{full}', offer.full);
+          text = text.replace('{early}', '<b>' + offer.early + '</b>')
+            .replace('{full}', '<s><span class="sr-only">' + (ko ? '정가 ' : 'instead of ') + '</span>' + offer.full + '</s>');
         }
         var link = A.href ? '<a class="top-bar-cta" href="' + A.href + '"' + (/^https?:/.test(A.href) ? ' target="_blank" rel="noopener"' : '') + '>' + copy.link + '</a>' : '';
         shown = bar('tb-bar-dismissed-' + A.id, '<span>' + text + '</span>' + link, ko ? '공지' : 'Announcement');
