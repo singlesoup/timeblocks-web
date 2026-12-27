@@ -1295,17 +1295,15 @@ html[data-windows] .proof-interest{display:none}
   font-size: var(--text-secondary);
 }
 
-/* ---------- on a phone: send yourself the link instead of a download (platform.js) ---------- */
+/* ---------- on a phone: send yourself the link instead of a download (send.js) ---------- */
 .phone-line { display: none; }
 [data-phone] .cta-row, [data-phone] .other-downloads, [data-phone] [data-cta-plan] { display: none; }
 [data-phone] .phone-line { display: block; }
 .phone-line p { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 36ch; margin-bottom: 16px; }
 .home .phone-line p { margin-left: auto; margin-right: auto; }
 .phone-line .btn { min-height: 48px; }
-.phone-line .send-note { margin: 10px 0 0; font-size: 14px; min-height: 21px; }
-.home .phone-line .send-note { margin: 10px auto 0; }
-/* A tapped button must not stay in its hover colours */
-@media (hover: none) { .phone-line .btn-primary:hover { background: var(--text); color: var(--ink); } }
+.phone-line .send-note { margin: 12px 0 0; font-size: 14px; }
+.home .phone-line .send-note, .dl-phone .send-note { margin: 12px auto 0; }
 
 /* Read out by screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1327,3 +1325,13 @@ html[data-windows] .proof-interest{display:none}
 .other-downloads a { color: var(--text); text-underline-offset: 3px; }
 /* Linux and others have no download of their own, so the list is the main button */
 [data-download="other"] .other-downloads summary { padding: var(--s12) var(--s16); border: 1px solid var(--text); background: var(--text); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+
+/* The phone version of /download (send.js) */
+.dl-phone { display: none; }
+html[data-phone] .dl-phone { display: block; }
+html[data-phone] .dl-computer { display: none; }
+.dl-phone .phone-line { margin-top: var(--s16); }
+/* A tapped button must not stay in its hover colours */
+@media (hover: none) {
+  html[data-phone] .btn-primary:hover { background: var(--text); color: var(--ink); }
+}
