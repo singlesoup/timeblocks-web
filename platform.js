@@ -38,7 +38,7 @@ var RELEASE_BADGE = {
 /* ================= MAC DOWNLOAD: edit here =================
    true:  the Mac beta can be downloaded.
    false: every link to /download/mac says "coming soon" and opens the interest form instead.
-   The fixed texts that also mention the Mac beta are listed in NOW.md. */
+   The fixed texts that also mention the Mac beta are listed in docs/website/NOW.md in the app repository. */
 var MAC_READY = true;
 /* =============================================================== */
 

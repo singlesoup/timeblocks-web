@@ -2,7 +2,7 @@
    - India is read from the browser's time zone. Nothing is asked or sent. It can be wrong for
      someone travelling, so the pages say that the final price is shown at checkout.
    - Fills every [data-price="full"] and [data-price="early"]. The HTML holds the dollar prices.
-   - The early price is for the first 50 buyers (Dodo codes EARLY50 and INDIA50).
+   - The early price is for the first 50 buyers.
      ================= EARLY BIRD: edit here =================
      When a code is used up or has expired, set it to false. Every [data-early] part and the
      early-bird bar (platform.js) are then hidden.
