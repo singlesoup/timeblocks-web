@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TimeBlocks for phones</title>
+  <meta name="description" content="Plan your day, focus on one task at a time and see where the time went. Free, no account, works offline.">
+  <link rel="canonical" href="https://timeblocks.in/app">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <script>
+    // Phones and tablets only, the same test as /send.js. Computers get the download page.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+      var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+      if (!phone && !installed) location.replace('/download');
+    })();
+  </script>
+  <link rel="manifest" href="/app/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" type="image/png" sizes="192x192" href="/app/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TimeBlocks">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="preload" href="/app/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+  <main id="screen"></main>
+  <nav id="tabs" aria-label="Main" hidden></nav>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="toast" role="status"></div>
+  <p id="announce" class="hidden-text" aria-live="polite"></p>
+  <noscript>TimeBlocks needs JavaScript to run its timer.</noscript>
+  <script src="/app/tags.js"></script>
+  <script src="/app/backup.js"></script>
+  <script src="/app/core.js"></script>
+  <script src="/app/app.js"></script>
+</body>
+</html>
