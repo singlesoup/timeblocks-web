@@ -12,7 +12,13 @@
   var LENGTHS = [15, 30, 60, 90];
   var WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var CHIMES = { start: [880, 660], focus: [392, 523, 659], break: [523, 659, 784, 1047] };
+  // Phone speakers are weak on low notes, so the two end chimes sit high and play twice
+  var CHIMES = {
+    start: { notes: [880, 660], volume: 0.35, times: 1 },
+    focus: { notes: [784, 1047, 1319], volume: 0.7, times: 2 },
+    break: { notes: [659, 784, 1047, 1319], volume: 0.7, times: 2 }
+  };
+  var WARM_UP = 4; // seconds
   // The same five lines as in the Windows app
   var REMINDERS = [
     ['Drink some water', 'cup'], ['Get up from your seat', 'stand'], ['Take a bathroom break', 'restroom'],
@@ -321,6 +327,7 @@
     }
     var events = Core.advance(day, now);
     if (!events.length) {
+      warmSpeaker(now);
       tick();
       return;
     }
@@ -352,18 +359,42 @@
     if (kind !== 'start' && navigator.vibrate) navigator.vibrate([200, 100, 200]);
     wakeAudio();
     if (!audio) return;
-    CHIMES[kind].forEach(function (frequency, i) {
-      var osc = audio.createOscillator(), gain = audio.createGain();
-      var at = audio.currentTime + 0.05 + i * 0.16;
-      osc.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(0.35, at + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
-      osc.connect(gain);
-      gain.connect(audio.destination);
-      osc.start(at);
-      osc.stop(at + 0.24);
-    });
+    var tune = CHIMES[kind];
+    var length = tune.notes.length * 0.16 + 0.35;
+    for (var turn = 0; turn < tune.times; turn++) {
+      tune.notes.forEach(function (frequency, i) { note(frequency, tune.volume, 0.05 + turn * length + i * 0.16, 0.22); });
+    }
+  }
+
+  function note(frequency, volume, delay, seconds) {
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    var at = audio.currentTime + delay;
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + seconds);
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(at);
+    osc.stop(at + seconds + 0.02);
+  }
+
+  /* A phone can switch its speaker off after minutes of silence, and then the start of the
+     next sound is lost. A tone too quiet to hear, just before the end, wakes it in time. */
+  var warmedFor = null;
+  function warmSpeaker(now) {
+    var ends = day.timer.status === 'running' ? day.timer.segmentEndsAt : null;
+    if (!ends || warmedFor === ends || ends - now > WARM_UP * 1000 || !isOn('chime')) return;
+    warmedFor = ends;
+    wakeAudio();
+    if (!audio) return;
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = 200;
+    gain.gain.value = 0.002;
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start();
+    osc.stop(audio.currentTime + WARM_UP + 4);
   }
 
   var lock = null, asking = false;
@@ -709,6 +740,7 @@
     if (other) target.select();
   }
 
+  document.addEventListener('pointerup', function () { if (audio) wakeAudio(); }); // after a call or another app's sound
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-act]');
     if (button) ACTIONS[button.dataset.act](button.dataset.value, button.dataset.id, button);
