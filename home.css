@@ -67,9 +67,11 @@
 .mini circle { fill: none; }
 .mini circle:first-child { fill: #1c1c1c; }
 .mini .track { stroke: #6a6a6a; stroke-width: 5; }
-.mini .arc { stroke: #f28c1f; stroke-width: 5; stroke-dasharray: 38 100; transform: rotate(-90deg); transform-origin: center; }
+.mini .arc { stroke: #f4f4f4; stroke-width: 5; stroke-dasharray: 38 100; transform: rotate(-90deg); transform-origin: center; }
 .mini text { fill: #fff; font: 600 15px var(--font-ui); text-anchor: middle; }
 .mini-timer { background: var(--bg); color: var(--text); padding: 12px 28px 14px; text-align: center; font-weight: 500; white-space: nowrap; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45); }
+.mini-task { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.mini-task path { fill: #f28c1f; }
 .mini-timer strong { display: flex; align-items: center; gap: 10px; font: 500 38px/1.1 var(--font-mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .mini-timer em { width: 10px; height: 10px; border-radius: 50%; background: #1db072; }
 
