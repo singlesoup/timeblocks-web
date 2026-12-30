@@ -7,7 +7,7 @@
 var CACHE = 'timeblocks-phone';
 var WAIT = 3000; // on a slow connection, use the saved copy after this many ms
 var FILES = [
-  '/app', '/app/app.css', '/app/app.js', '/app/core.js', '/app/tags.js', '/app/backup.js',
+  '/app', '/app/app.css', '/app/app.js', '/app/core.js', '/app/tags.js', '/app/backup.js', '/app/drive.js',
   '/app/manifest.webmanifest', '/app/fonts/inter.woff2', '/app/fonts/plex-mono-medium.woff2',
   '/app/icons/icon-192.png', '/app/icons/icon-512.png', '/app/icons/apple-touch-icon.png'
 ];

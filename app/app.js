@@ -1,11 +1,12 @@
-/* The phone app's screens. The rules live in core.js. Nothing is sent anywhere:
-   everything is saved in this browser's storage on the phone. */
+/* The phone app's screens. The rules live in core.js. Everything is saved in this browser's
+   storage on the phone, and nothing is sent anywhere unless the person links Google Drive. */
 (function () {
   'use strict';
 
   var Core = window.TimeBlocksCore;
   var Tags = window.TimeBlocksTags;
   var Backup = window.TimeBlocksBackup;
+  var Drive = window.TimeBlocksDrive;
 
   var VERSION = 'phone 1.0';
   var WEEK = 7 * 86400000;
@@ -205,10 +206,11 @@
         '<div class="pair"><button class="btn main" data-act="install">Install</button><button class="btn soft" data-act="install-later">Not now</button></div></section>';
     }
     if (backupDue(now)) {
+      if (driveLinked()) Drive.load().catch(function () {}); // ready before the button is tapped
       var last = Number(getPref('lastBackup'));
       return '<section class="notice"><p>' + (last ? 'Your last backup was on ' + dateText(Core.dateKey(new Date(last))) + '.' : 'You have no backup yet.') +
-        ' Your tasks are only on this phone, so a backup helps if you lose it.</p>' +
-        '<div class="pair"><button class="btn main" data-act="backup">Save a backup</button><button class="btn soft" data-act="backup-later">Next week</button></div></section>';
+        (driveLinked() ? ' One tap saves a new one to your Google Drive.' : ' Your tasks are only on this phone, so a backup helps if you lose it.') + '</p>' +
+        '<div class="pair">' + (driveLinked() ? '<button class="btn main" data-act="drive-save">Back up to Drive</button>' : '<button class="btn main" data-act="backup">Save a backup</button>') + '<button class="btn soft" data-act="backup-later">Next week</button></div></section>';
     }
     return '';
   }
@@ -462,8 +464,9 @@
     openSheet('Settings',
       toggle('chime', 'Chime', 'Plays when focus or a break ends, while this screen is open') +
       (navigator.wakeLock ? toggle('screen', 'Keep the screen on', 'While the timer is running') : '') +
-      '<h3 class="sheet-label label">BACKUP</h3><p class="muted" style="margin:6px 0 0">Your tasks are only on this phone. ' + (last ? 'Last backup: ' + dateText(Core.dateKey(new Date(last))) + '.' : 'No backup yet.') + '</p>' +
-      '<div class="stack"><button class="btn soft" data-act="backup">Save a backup</button><button class="btn soft" data-act="restore">Restore a backup</button></div>' +
+      '<h3 class="sheet-label label">BACKUP</h3><p class="muted" style="margin:6px 0 0">' + (driveLinked() ? 'Google Drive is linked. ' : 'Your tasks are only on this phone. ') + (last ? 'Last backup: ' + dateText(Core.dateKey(new Date(last))) + '.' : 'No backup yet.') + '</p>' +
+      '<div class="stack"><button class="btn soft" data-act="backup">Save a backup</button><button class="btn soft" data-act="restore">Restore a backup</button>' +
+      (Drive.available ? '<button class="btn soft" data-act="drive">Google Drive</button>' : '') + '</div>' +
       (installed ? '' : '<h3 class="sheet-label label">HOME SCREEN</h3><div class="stack"><button class="btn soft" data-act="install">Add to Home Screen</button></div>') +
       '<div class="stack"><a class="link" href="/privacy" target="_blank" rel="noopener" style="text-align:center;padding-top:10px">Privacy</a></div>');
   }
@@ -555,6 +558,71 @@
     navigator.share({ files: [file] }).then(function () { done('Backup saved'); }, function (e) {
       if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return; // closed, or already open
       download();
+    });
+  }
+
+  /* ---------- Google Drive ---------- */
+
+  function driveLinked() { return Drive.available && getPref('drive') !== null; }
+
+  function phoneId() {
+    var id = getPref('phoneId');
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 12);
+      setPref('phoneId', id);
+    }
+    return id;
+  }
+
+  function driveSheet() {
+    var linked = driveLinked();
+    var last = Number(getPref('driveBackup'));
+    var email = getPref('drive');
+    Drive.load().catch(function (e) { toast(e.message); });
+    openSheet('Google Drive', linked ?
+      '<p>Linked' + (email ? ' to ' + esc(email) : '') + '</p><p class="muted">' + (last ? 'Last backup: ' + dateText(Core.dateKey(new Date(last))) + '.' : 'No backup from this phone yet.') + ' TimeBlocks reminds you once a week.</p>' +
+      '<div class="stack"><button class="btn main" data-act="drive-save">Back up now</button><button class="btn soft" data-act="drive-list">Restore from Google Drive</button></div>' +
+      '<button class="link" data-act="drive-unlink" style="margin-top:10px">Unlink</button>' :
+      '<p>Keep your backups in your own Google Drive, so a lost phone doesn\'t mean lost tasks.</p>' +
+      '<p class="muted gap">TimeBlocks can only see the files it makes there. It can\'t open anything else in your Drive.</p>' +
+      '<div class="stack"><button class="btn main" data-act="drive-link">Connect Google Drive</button></div>');
+  }
+
+  /* Signs in and runs the job, with the tapped button showing that it is working. */
+  function withDrive(button, busyText, job) {
+    var text = button.textContent;
+    button.disabled = true;
+    button.textContent = busyText;
+    Drive.signIn(getPref('drive')).then(job).catch(function (e) {
+      if (!e.closed) toast(e.message || 'Something went wrong with Google Drive. Try again.');
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = text;
+    });
+  }
+
+  function driveSave() {
+    var now = new Date();
+    var built = Backup.build(window.localStorage, VERSION, now);
+    if (!built.ok) throw new Error(built.message);
+    if (!Backup.validate(built.text).days) throw new Error('There are no tasks to back up yet.');
+    return Drive.save(built.name, built.text, phoneId()).then(function () {
+      setPref('lastBackup', String(now.getTime()));
+      setPref('driveBackup', String(now.getTime()));
+      closeSheet();
+      if (day.timer.status === 'idle') render();
+      toast('Backup saved to Google Drive');
+    });
+  }
+
+  function driveList() {
+    return Drive.list().then(function (files) {
+      if (!files.length) { toast('There are no TimeBlocks backups in this Google Drive.'); return; }
+      openSheet('Restore from Google Drive', files.map(function (f) {
+        var at = new Date(f.modifiedTime);
+        var here = f.appProperties && f.appProperties.phone === phoneId();
+        return '<button class="row" data-act="drive-read" data-id="' + esc(f.id) + '"><span class="box">↓</span><span>' + dateText(Core.dateKey(at)) + ' ' + at.getFullYear() + ', ' + clockTime(at.getTime()) + '</span><span class="muted">' + (here ? 'This phone' : 'Another phone') + '</span></button>';
+      }).join(''));
     });
   }
 
@@ -717,6 +785,28 @@
     'backup-later': function () { setPref('backupAsk', String(Date.now())); render(); },
     restore: function () { picker.click(); },
     'restore-now': function () { restore(ui.sheet.data); },
+    drive: driveSheet,
+    'drive-link': function (value, id, button) {
+      withDrive(button, 'Connecting', function () {
+        return Drive.account().catch(function () { return ''; }).then(function (email) {
+          setPref('drive', email);
+          driveSheet();
+          toast('Google Drive is linked');
+        });
+      });
+    },
+    'drive-save': function (value, id, button) { withDrive(button, 'Backing up', driveSave); },
+    'drive-list': function (value, id, button) { withDrive(button, 'Looking', driveList); },
+    'drive-read': function (value, id, button) {
+      withDrive(button.lastElementChild, 'Opening', function () { return Drive.read(id).then(askRestore); });
+    },
+    'drive-unlink': function () {
+      Drive.forget();
+      try { localStorage.removeItem(PREFIX + 'drive'); } catch (e) { return; }
+      closeSheet();
+      render();
+      toast('Google Drive is unlinked. Your backups stay in your Drive.');
+    },
     install: install,
     'install-later': function () { setPref('install', 'later'); render(); },
     copy: function (value, id, button) {
