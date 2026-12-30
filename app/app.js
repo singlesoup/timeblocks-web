@@ -288,7 +288,7 @@
       var line = REMINDERS[Math.floor((timer.segmentStartedAt || 0) / 60000) % REMINDERS.length];
       var focused = Core.focusSeconds(day, timer.taskId, now);
       var left = Math.ceil((task.plannedMinutes || 0) - focused / 60);
-      return '<section class="timer"><div class="label">BREAK</div><h1>' + Math.round(timer.focusSeconds / 60) + ' min of focus done</h1>' + ring +
+      return '<section class="timer break"><div class="label">BREAK</div><h1>' + Math.round(timer.focusSeconds / 60) + ' min of focus done</h1>' + ring +
         '<div class="next">' + icon(line[1]) + line[0] + '</div><div class="muted" id="ends"></div>' +
         '<div class="pair"><button class="btn" data-act="stop">Skip break</button></div>' +
         '<p class="note">' + (left > 0 ? duration(left) + ' left on ' + esc(task.name) : esc(task.name) + ' is done') + '</p></section>';
