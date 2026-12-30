@@ -203,7 +203,7 @@
       if (driveLinked()) Drive.load().catch(function () {}); // ready before the button is tapped
       var last = Number(getPref('lastBackup'));
       return '<section class="notice"><p>' + (last ? 'Your last backup was on ' + dateText(Core.dateKey(new Date(last))) + '.' : 'You have no backup yet.') +
-        ' Your tasks are only on this phone, so a backup helps if you lose it.</p>' +
+        (driveLinked() ? ' One tap saves a new one to your Google Drive.' : ' Your tasks are only on this phone, so a backup helps if you lose it.') + '</p>' +
         '<div class="pair">' + (driveLinked() ? '<button class="btn main" data-act="drive-save">Back up to Drive</button>' : '<button class="btn main" data-act="backup">Save a backup</button>') + '<button class="btn soft" data-act="backup-later">Next week</button></div></section>';
     }
     return '';
@@ -433,7 +433,7 @@
     openSheet('Settings',
       toggle('chime', 'Chime', 'Plays when focus or a break ends, while this screen is open') +
       (navigator.wakeLock ? toggle('screen', 'Keep the screen on', 'While the timer is running') : '') +
-      '<h3 class="sheet-label label">BACKUP</h3><p class="muted" style="margin:6px 0 0">Your tasks are only on this phone. ' + (last ? 'Last backup: ' + dateText(Core.dateKey(new Date(last))) + '.' : 'No backup yet.') + '</p>' +
+      '<h3 class="sheet-label label">BACKUP</h3><p class="muted" style="margin:6px 0 0">' + (driveLinked() ? 'Google Drive is linked. ' : 'Your tasks are only on this phone. ') + (last ? 'Last backup: ' + dateText(Core.dateKey(new Date(last))) + '.' : 'No backup yet.') + '</p>' +
       '<div class="stack"><button class="btn soft" data-act="backup">Save a backup</button><button class="btn soft" data-act="restore">Restore a backup</button>' +
       (Drive.available ? '<button class="btn soft" data-act="drive">Google Drive</button>' : '') + '</div>' +
       (installed ? '' : '<h3 class="sheet-label label">HOME SCREEN</h3><div class="stack"><button class="btn soft" data-act="install">Add to Home Screen</button></div>') +
