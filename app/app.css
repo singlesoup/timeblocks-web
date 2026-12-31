@@ -4,7 +4,7 @@
 :root {
   color-scheme: dark;
   --bg: #111; --raised: #1a1a1a; --text: #f4f4f4; --muted: #a5a5a5;
-  --line: #3a3a3a; --faint: #2b2b2b; --edge: #8a8a8a; --top3: #f79009; --bad: #f97066; --break: #eaaa08;
+  --line: #3a3a3a; --faint: #2b2b2b; --edge: #8a8a8a; --top3: #f79009; --bad: #f97066; --focus: #eaaa08; --break: #4ade80;
   --tabs: 64px;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -78,9 +78,11 @@ body.full #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 20px); }
 .ring { position: relative; width: min(300px, 80vw, 44vh); aspect-ratio: 1; flex: none; }
 .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke: #2c2c2c; stroke-width: 10; }
-.ring circle + circle { stroke: var(--text); }
-.break .label { color: var(--break); }
-.break .ring circle + circle { stroke: var(--break); }
+.timer { --state: var(--focus); }
+.timer.paused { --state: var(--edge); }
+.timer.break { --state: var(--break); }
+.timer .label { display: flex; align-items: center; gap: 7px; color: var(--state); }
+.ring circle + circle { stroke: var(--state); }
 .clock { position: absolute; inset: 0; display: grid; place-items: center; font-family: Plex, ui-monospace, monospace; font-size: min(68px, 18vw, 10vh); }
 .next { font-size: 20px; font-weight: 600; margin-top: clamp(14px, 3.6vh, 32px); display: flex; gap: 10px; align-items: center; justify-content: center; }
 .pair { display: flex; gap: 12px; width: 100%; margin-top: clamp(16px, 4.5vh, 40px); }

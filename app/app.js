@@ -32,6 +32,8 @@
     plus: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
     gear: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
     cup: '<path d="M7 4.6h10l-1.15 13.9a2 2 0 0 1-2 1.8h-3.7a2 2 0 0 1-2-1.8z" stroke-linejoin="round"/><path d="M7.85 12.4h8.3" stroke-linecap="round"/>',
+    clock: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3-3M9.5 2.5h5" stroke-linecap="round"/>',
+    mug: '<path d="M4 9h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" stroke-linejoin="round"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3" stroke-linecap="round"/>',
     stand: '<path d="M12 4.6v9.2" stroke-linecap="round"/><path d="M8.6 8.2 12 4.6l3.4 3.6" stroke-linejoin="round"/><path d="M5.6 19.4h12.8" stroke-linecap="round"/>',
     restroom: '<circle cx="8" cy="5" r="1.7"/><path d="M8 8.3v6.3"/><path d="M5.8 9.4 8 8.7l2.2.7" stroke-linejoin="round"/><path d="M8 14.6v4.4"/><circle cx="16.2" cy="5" r="1.7"/><path d="M16.2 8.3v6.3"/><path d="M16.2 14.6 14 19.4h4.4z" stroke-linejoin="round"/>',
     door: '<path d="M6 20V5.2a1 1 0 0 1 1-1h6V20" stroke-linejoin="round"/><path d="M13 12h5.6" stroke-linecap="round"/><path d="M16.2 9.6 18.8 12l-2.6 2.4" stroke-linejoin="round"/>',
@@ -286,13 +288,13 @@
       var line = REMINDERS[Math.floor((timer.segmentStartedAt || 0) / 60000) % REMINDERS.length];
       var focused = Core.focusSeconds(day, timer.taskId, now);
       var left = Math.ceil((task.plannedMinutes || 0) - focused / 60);
-      return '<section class="timer break"><div class="label">BREAK</div><h1>' + Math.round(timer.focusSeconds / 60) + ' min of focus done</h1>' + ring +
+      return '<section class="timer break"><div class="label">' + icon('mug', 18) + 'BREAK</div><h1>' + Math.round(timer.focusSeconds / 60) + ' min of focus done</h1>' + ring +
         '<div class="next">' + icon(line[1]) + line[0] + '</div><div class="muted" id="ends"></div>' +
         '<div class="pair"><button class="btn" data-act="stop">Skip break</button></div>' +
         '<p class="note">' + (left > 0 ? duration(left) + ' left on ' + esc(task.name) : esc(task.name) + ' is done') + '</p></section>';
     }
     var paused = timer.status === 'paused';
-    return '<section class="timer"><div class="label">' + (paused ? 'PAUSED' : 'FOCUS') + '</div><h1>' + star(task) + esc(task.name) + '</h1>' + ring +
+    return '<section class="timer' + (paused ? ' paused' : '') + '"><div class="label">' + icon('clock', 18) + (paused ? 'PAUSED' : 'FOCUS') + '</div><h1>' + star(task) + esc(task.name) + '</h1>' + ring +
       '<div class="next" id="ends"></div><div class="muted">' + (paused ? 'Your time so far is saved' : 'Then a ' + Math.round(timer.breakSeconds / 60) + ' min break') + '</div>' +
       '<div class="pair"><button class="btn main" data-act="' + (paused ? 'resume">Resume' : 'pause">Pause') + '</button><button class="btn" data-act="stop">Stop</button></div>' +
       '<p class="note">' + (isOn('chime') ? 'Keep this screen open to hear the chime.' : 'The chime is off in Settings.') + '<br>Your time is saved even if you leave.</p></section>';
