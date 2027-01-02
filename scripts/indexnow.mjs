@@ -38,7 +38,8 @@ if (dryRun) {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify(body),
   });
-  console.log(`IndexNow status: ${response.status}`);
+  // On GitHub, "::notice::" also shows the status on the run's summary page.
+  console.log(`${process.env.GITHUB_ACTIONS ? '::notice::' : ''}IndexNow status: ${response.status}`);
   if (response.status !== 200 && response.status !== 202) {
     console.error(await response.text());
     process.exitCode = 1;
