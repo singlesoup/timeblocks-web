@@ -21,9 +21,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <!-- Vercel Web Analytics (free, cookieless) -->
@@ -54,11 +52,11 @@
   <main class="legal">
     <p class="section-label">SoupApps</p>
     <h1>Terms and refunds</h1>
-    <p class="legal-meta">TimeBlocks for Windows. Last updated December 23, 2026.</p>
+    <p class="legal-meta">TimeBlocks for Windows. Last updated December 26, 2026.</p>
 
     <h2 id="pricing">Pricing</h2>
-    <p>TimeBlocks Free costs nothing. It includes the timer, the Day view, planning, Top 3, daily reports, reminders, and backup and restore.</p>
-    <p>TimeBlocks Pro is part of the app from version 1.0.4. It is one payment of $9.99, or ₹299 in India. There is no subscription. It adds week and month reports, clock styles, clock fonts, themes and focus sounds. The final price, with any tax, is shown at the checkout before you pay.</p>
+    <p>TimeBlocks Free costs nothing. It includes the timer, the Day view, planning, Top 3, daily reports, reminders, three focus sounds (Rain, Ocean and White noise, one at a time), and backup and restore.</p>
+    <p>TimeBlocks Pro is part of the app from version 1.0.4. It is one payment of <span data-price="full">$9.99</span>. There is no subscription. The first 50 buyers pay less, with a discount that ends when it is used up or expires. It adds week and month reports, clock styles, clock fonts, themes, and all the focus sounds, in any mix except Helicopter, which plays on its own. Prices differ by country. The final price, with any tax and discount, is shown at the checkout before you pay.</p>
     <p>Payments are processed by Dodo Payments, the merchant of record: it is the seller on your receipt and handles sales tax. Its <a href="https://dodopayments.com/legal/buyer-terms">Buyer Terms</a> also apply to the payment. We never see your card details.</p>
 
     <h2 id="terms">Terms of Service</h2>
@@ -72,7 +70,9 @@
     <p>We may change these terms. The new version will be on this page with a new date. A change does not take away a licence you have already bought.</p>
 
     <h2 id="refunds">Refund Policy</h2>
-    <p>If Pro is not right for you, email <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a> within 7 days of buying it, with the email address you used at checkout. We ask for no reason. The money goes back through Dodo Payments to the way you paid.</p>
+    <p>If you paid $4.99, $9.99 or ₹299, you can get a refund within 7 days of buying.</p>
+    <p>If you paid the ₹99 early-bird price, you can&rsquo;t get a refund, with one exception: if Pro doesn&rsquo;t work on your computer and we can&rsquo;t fix it, email us and we&rsquo;ll refund you.</p>
+    <p>To ask for a refund, email <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a> and tell us the email address you used at checkout. The money goes back through Dodo Payments to the way you paid.</p>
     <p>After a refund your key can no longer be activated, and you agree to stop using Pro. If the law gives you a longer time to change your mind, that still applies.</p>
 
     <h2 id="contact">Contact</h2>
@@ -81,11 +81,12 @@
 
   <footer class="site-footer">
     <div class="footer-row">
-      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows</p>
+      <p>&copy; 2026 SoupApps &middot; TimeBlocks for Windows and Mac</p>
       <p><a href="/">Home</a> &middot; <a href="/download">Download</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="mailto:soupapps.support@gmail.com">soupapps.support@gmail.com</a></p>
     </div>
   </footer>
 
   <script src="/send.js" defer></script>
+  <script src="/price.js" defer></script>
 </body>
 </html>

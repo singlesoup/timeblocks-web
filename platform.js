@@ -1,24 +1,27 @@
-/* Top bar (announcement or Mac/Linux notice) and Mac/Linux interest nudges. Plain JS.
+/* Release badge, announcement bar, and the right download button for each computer. Plain JS.
    - Detects Mac or Linux desktops (not Android, iPhone, iPad or ChromeOS).
-   - Shows a dismissible top banner linking to the interest form (remembered in localStorage).
-   - Reveals the bottom nudge ([data-os-nudge]) and fades it in when scrolled into view.
+   - Shows one main download for the visitor's system: Windows, Mac, or the list of all downloads.
+   - On Linux, shows the interest line ([data-linux]).
    - Tags every interest-form link ([data-interest="placement"]) with ?source=placement
-     and sends a Vercel Analytics event on click, so placements can be compared.
-   Windows visitors see none of this except the always-visible hero/FAQ links. */
+     and sends a Vercel Analytics event on click, so placements can be compared. */
 /* ================= ANNOUNCEMENT BAR: edit here =================
    One slim bar above the header on / and /ko. Set ANNOUNCEMENT to null to turn it off.
    - id:    change it whenever the message changes, so people who dismissed the old one see the new one
    - until: last day to show it (YYYY-MM-DD, visitor's local date). null = no end date
    - href:  optional link; leave null for text only
-   Mac/Linux visitors see the "notify me" bar instead, so only one bar shows at a time. */
-var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). Template:
-// var ANNOUNCEMENT = {
-//   id: 'pro-early-bird',
-//   until: '2027-02-28',
-//   href: '/pro',
-//   en: { text: 'TimeBlocks Pro is here. Early-bird price for the first 50 buyers.', short: 'Pro early-bird price is live.', link: 'See Pro' },
-//   ko: { text: 'TimeBlocks Pro 출시. 처음 50명은 얼리버드 가격이에요.', short: 'Pro 얼리버드 가격 진행 중.', link: 'Pro 보기' }
-// };
+   - notOn: computers that don't see it. Pro is not sold on Mac or Linux yet
+   - earlyBird: true ties it to the first-50 offer. {early} and {full} become the visitor's prices, with
+     the full one crossed out, and the bar goes away when price.js ends the offer. price.js can also add "12 of 50 left"
+   Only one banner shows at a time: while the bar shows, the release badge below does not. */
+var ANNOUNCEMENT = {
+  id: 'pro-early-bird',
+  until: null,
+  href: '#pro',
+  notOn: ['mac', 'linux'],
+  earlyBird: true,
+  en: { text: 'Early bird: {early} {full} for the first 50 buyers.', left: '{left} of 50 left.', link: 'See Pro' },
+  ko: { text: '얼리버드: 선착순 50명 {early} {full}', left: '50개 중 {left}개 남았어요.', link: 'Pro 보기' }
+};
 /* =============================================================== */
 
 /* ================= RELEASE BADGE: edit here =================
@@ -26,10 +29,17 @@ var ANNOUNCEMENT = null; // OFF. Turn on for the Pro launch (early-bird offer). 
    Keep show: false until the version is live in the Microsoft Store, then flip it to true.
    At the next release: change version and href, and set show back to true. */
 var RELEASE_BADGE = {
-  show: true,                      // ON: 1.0.3 is live in the Store (2026-12-21)
-  version: '1.0.3',
-  href: '/changelog#v1-0-3'
+  show: true,                      // this page is published together with 1.0.4
+  version: '1.0.4',
+  href: '/changelog#v1-0-4'
 };
+/* =============================================================== */
+
+/* ================= MAC DOWNLOAD: edit here =================
+   true:  the Mac beta can be downloaded.
+   false: every link to /download/mac says "coming soon" and opens the interest form instead.
+   The fixed texts that also mention the Mac beta are listed in docs/website/NOW.md in the app repository. */
+var MAC_READY = true;
 /* =============================================================== */
 
 (function () {
@@ -64,28 +74,32 @@ var RELEASE_BADGE = {
   }
 
   function init() {
-    var RB = RELEASE_BADGE;
     var heroH1 = document.querySelector('.hero h1');
-    if (RB && RB.show && heroH1) {
-      var badge = document.createElement('a');
-      badge.className = 'release-badge';
-      badge.href = RB.href;
-      badge.innerHTML = '<span class="release-badge-dot" aria-hidden="true"></span>' +
-        (ko ? RB.version + ' 새 기능 보기' : 'New in ' + RB.version) + ' <span aria-hidden="true">&rarr;</span>';
-      var chip = document.querySelector('.hero .chip');
-      if (chip) chip.parentNode.insertBefore(badge, chip);
-      else {
-        var wrap = document.createElement('div');
-        wrap.className = 'release-badge-row';
-        wrap.appendChild(badge);
-        heroH1.parentNode.insertBefore(wrap, heroH1);
-      }
-    }
     if (os) document.documentElement.setAttribute('data-os', os);
     if (windows) document.documentElement.setAttribute('data-windows', '');
-    var name = os === 'mac' ? 'Mac' : 'Linux';
 
-    // Top bar: Mac/Linux notify bar wins; otherwise the announcement, if any
+    // One main download for this visitor's system (styles.css). Windows is what the HTML shows by default
+    if (!mobile && !windows) {
+      document.documentElement.setAttribute('data-download', os === 'mac' ? 'mac' : 'other');
+      document.querySelectorAll('[data-cta-header], [data-cta-plan]').forEach(function (a) { a.href = os === 'mac' && MAC_READY ? '/download/mac' : '#download'; });
+      if (os !== 'mac') document.querySelectorAll('.other-downloads summary').forEach(function (el) { el.textContent = ko ? '모든 다운로드 보기' : 'See all downloads'; });
+    }
+    if (os === 'linux') document.querySelectorAll('[data-linux]').forEach(function (el) { el.hidden = false; });
+
+    if (!MAC_READY) {
+      document.querySelectorAll('a[href="/download/mac"]').forEach(function (a) {
+        a.setAttribute('data-interest', 'mac-soon');
+        if (a.hasAttribute('data-cta-mac')) {
+          a.innerHTML = ko ? 'Mac용 출시 알림 받기 <span class="tag">준비 중</span>' : 'Email me when Mac is ready <span class="tag">Coming soon</span>';
+        } else if (a.closest('.other-downloads')) {
+          a.textContent = ko ? 'Mac (준비 중)' : 'Mac (coming soon)';
+        } else {
+          a.textContent = 'Mac version (coming soon)';
+        }
+      });
+    }
+
+    // Top bar: the announcement, if any
     function bar(key, html, label) {
       var dismissed = false;
       try { dismissed = localStorage.getItem(key) === '1'; } catch (e) {}
@@ -107,24 +121,22 @@ var RELEASE_BADGE = {
 
     var narrow = window.matchMedia('(max-width: 560px)').matches;
     var shown = false;
-    if (os) {
-      var text = ko
-        ? (narrow ? '<span>' + name + '용은 준비 중이에요.</span>'
-                  : '<span>' + name + (os === 'mac' ? '을' : '를') + ' 쓰시나요? TimeBlocks는 지금은 윈도우 전용이에요. ' + name + '용이 나오면 이메일 한 통만 보내 드릴게요.</span>')
-        : (narrow ? '<span>On a ' + name + '? Windows-only for now.</span>'
-                  : '<span>On a ' + name + '? TimeBlocks is Windows-only for now. Get one email when the ' + name + ' version is ready.</span>');
-      shown = bar('tb-interest-banner-dismissed',
-        text + '<a class="top-bar-cta" data-interest="banner-top">' + (ko ? '알림 받기' : 'Notify me') + '</a>',
-        ko ? name + ' 알림' : name + ' notice');
-    }
     var A = ANNOUNCEMENT;
-    if (!shown && !os && A) {
+    var offer = window.TB_OFFER; // price.js
+    if (A && heroH1 && (A.notOn || []).indexOf(os) < 0 && (!A.earlyBird || (offer && offer.on))) {
       var today = new Date();
       var ymd = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
       var copy = ko ? A.ko : A.en;
       if (copy && (!A.until || ymd <= A.until)) {
-        var link = A.href ? '<a class="top-bar-cta" href="' + A.href + '" target="_blank" rel="noopener">' + copy.link + '</a>' : '';
-        if (bar('tb-bar-dismissed-' + A.id, '<span>' + (narrow && copy.short ? copy.short : copy.text) + '</span>' + link, ko ? '공지' : 'Announcement') && A.href) {
+        var text = narrow && copy.short ? copy.short : copy.text;
+        if (A.earlyBird) {
+          if (offer.left !== null) text += ' ' + copy.left.replace('{left}', offer.left);
+          text = text.replace('{early}', '<b>' + offer.early + '</b>')
+            .replace('{full}', '<s><span class="sr-only">' + (ko ? '정가 ' : 'instead of ') + '</span>' + offer.full + '</s>');
+        }
+        var link = A.href ? '<a class="top-bar-cta" href="' + A.href + '"' + (/^https?:/.test(A.href) ? ' target="_blank" rel="noopener"' : '') + '>' + copy.link + '</a>' : '';
+        shown = bar('tb-bar-dismissed-' + A.id, '<span>' + text + '</span>' + link, ko ? '공지' : 'Announcement');
+        if (shown && A.href) {
           document.querySelector('.top-bar .top-bar-cta').addEventListener('click', function () {
             if (typeof window.va === 'function') window.va('event', { name: 'announcement_click', data: { id: A.id } });
           });
@@ -132,20 +144,20 @@ var RELEASE_BADGE = {
       }
     }
 
-    // Bottom nudge (Mac/Linux only), fades in when it scrolls into view
-    var nudge = document.querySelector('[data-os-nudge]');
-    if (nudge && os) {
-      nudge.querySelectorAll('[data-os-name]').forEach(function (el) { el.textContent = name; });
-      nudge.hidden = false;
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) { nudge.classList.add('is-visible'); io.disconnect(); }
-          });
-        }, { threshold: 0.3 });
-        io.observe(nudge);
-      } else {
-        nudge.classList.add('is-visible');
+    var RB = RELEASE_BADGE;
+    if (!shown && RB && RB.show && heroH1) {
+      var badge = document.createElement('a');
+      badge.className = 'release-badge';
+      badge.href = RB.href;
+      badge.innerHTML = '<span class="release-badge-dot" aria-hidden="true"></span>' +
+        (ko ? RB.version + ' 새 기능 보기' : 'New in ' + RB.version) + ' <span aria-hidden="true">&rarr;</span>';
+      var chip = document.querySelector('.hero .chip');
+      if (chip) chip.parentNode.insertBefore(badge, chip);
+      else {
+        var wrap = document.createElement('div');
+        wrap.className = 'release-badge-row';
+        wrap.appendChild(badge);
+        heroH1.parentNode.insertBefore(wrap, heroH1);
       }
     }
 
