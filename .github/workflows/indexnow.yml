@@ -1,0 +1,33 @@
+name: IndexNow
+
+# Vercel reports each deploy to GitHub. After a production deploy, submit the sitemap URLs.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait until the key file is live
+        run: |
+          key=c187eddb6af84974b91d9d36f5f035f9
+          for attempt in $(seq 1 20); do
+            body=$(curl -fsS "https://timeblocks.in/$key.txt" || true)
+            if [ "$body" = "$key" ]; then echo "Key file is live."; exit 0; fi
+            sleep 15
+          done
+          echo "The key file is not live."
+          exit 1
+      - run: node scripts/indexnow.mjs

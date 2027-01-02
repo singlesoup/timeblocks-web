@@ -82,6 +82,12 @@ Plain HTML and CSS. No build step, no framework:
 - `styles.css` — everything else
 - `send.js` — on phones, turns Download buttons into "Send to my laptop"
 
+### Publishing a guide
+
+1. Add the page at `guides/<name>/index.html`.
+2. Add `https://timeblocks.in/guides/<name>` to `sitemap.xml` and link it from `guides/index.html`. A check on each pull request fails if either is missing.
+3. Merge. After the production deploy, GitHub sends the sitemap URLs to IndexNow. To send one by hand: `node scripts/indexnow.mjs https://timeblocks.in/guides/<name>`.
+
 The design system is strictly monochrome: near-black background, off-white text, hairline borders, square corners. If it isn't black, white, or gray, it doesn't go on the page.
 
 ## Support
